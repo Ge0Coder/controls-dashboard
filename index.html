@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Controls Engineering Daily &#8212; 2026-11-29 16:02 UTC</title>
+  <title>Controls Engineering Daily &#8212; 2026-11-30 20:00 UTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap" rel="stylesheet">
   <style>:root{
@@ -285,7 +285,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
 
 <div class="heat-strip amber">
   <span class="heat-label">&#9888; AMBER</span>
-  <span>Danfoss AK-SM refrigeration controllers hit KEV plus fresh RCE advisory; Schneider, AutomationDirect, OpenPLC advisories pile on.</span>
+  <span>Danfoss AK-SM refrigeration controllers hit by critical RCE plus three KEV-listed bugs; multiple ICS advisories across AutomationDirect, Schneider, OpenPLC.</span>
 </div>
 
 <header>
@@ -296,7 +296,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   </div>
   <div class="hero-right">
     <button class="theme-btn" id="themeBtn">&#9728; Light</button>
-    <span class="ts">Built 2026-11-29 16:02 UTC<br>Anthropic Claude</span>
+    <span class="ts">Built 2026-11-30 20:00 UTC<br>Anthropic Claude</span>
   </div>
 </header>
 
@@ -336,9 +336,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="briefing-head">
       <span>&#9728;</span>
       <span class="briefing-label">Morning Briefing</span>
-      <span class="briefing-date">2026-11-29 16:02 UTC</span>
+      <span class="briefing-date">2026-11-30 20:00 UTC</span>
     </div>
-    <div class="briefing-body"><p>If you run Danfoss AK-SM refrigeration controllers, this is your Monday priority: CISA added three older AK-SM 800A CVEs to the KEV catalog on 25 November and published a new CVSS 9.8 RCE (CVE-2026-129713) covering AK-SM 8xxA ≤ 5.4.0 the same week — active exploitation is the working assumption. Pull an inventory, confirm none are directly internet-reachable, rotate webserver credentials, and plan firmware updates with your refrigeration contractor this week. Also push AutomationDirect C-More EA9 users to stop opening untrusted project files until they&#x27;re on a patched version above 6.80.</p></div>
+    <div class="briefing-body"><p>Patch and isolate Danfoss AK-SM refrigeration controllers today — a fresh CVSS 9.8 RCE advisory landed alongside three older AK-SM bugs being added to CISA&#x27;s KEV catalog, meaning active exploitation is likely. Also treat the AutomationDirect C-More EA9 file-parsing bug as an engineering-workstation threat: assume any project file from outside your organization is hostile until patched. If you run virtualized SCADA on VMware or use Juniper Session Smart Routers at the plant edge, both have new KEV entries this week and warrant immediate change control.</p></div>
   </div>
 </div>
 
@@ -367,7 +367,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Knowledge Bite -->
   <section class="s-green">
     <div class="sh"><span class="sh-icon">&#128161;</span><h2>Today&#39;s Knowledge Bite</h2></div>
-    <div class="sb"><div class="fact-box"><p>The Danfoss AK-SM controllers now in CISA&#x27;s KEV aren&#x27;t obscure — a single mid-sized supermarket chain can have hundreds of them, one per store, each managing compressor racks, case temperatures, and defrost cycles. Because they&#x27;re often connected back to corporate for energy reporting and remote service, they were among the first OT devices routinely exposed to the internet in the early 2010s, and Shodan still lists thousands of them reachable directly today.</p></div></div>
+    <div class="sb"><div class="fact-box"><p>The Danfoss AK-SM family manages refrigeration across a huge share of the world&#x27;s supermarkets and cold storage — a single compromised unit can manipulate setpoints, defrost schedules, and alarm suppression in ways that spoil inventory over days rather than minutes. Because the damage is thermal and gradual, it often evades IT-centric monitoring entirely, and food safety records may be the first indicator something went wrong.</p></div></div>
   </section>
 
   <!-- Engineering Curiosity -->
@@ -376,7 +376,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="sb">
       <div class="curiosity-box">
         <div class="curiosity-icon">&#9883;</div>
-        <div class="curiosity-body ai-text"><p>The PID controller as we know it was effectively reverse-engineered from a human helmsman. In the 1920s, Nicolas Minorsky watched quartermasters steering the USS New Mexico and noticed they didn&#x27;t just react to the current heading error — they also anticipated how fast the error was changing and remembered how long it had been off. He formalized that observation into proportional, derivative, and integral terms, published it in 1922, and essentially gave every process plant on Earth its default control algorithm by watching sailors do their job well.</p></div>
+        <div class="curiosity-body ai-text"><p>The PID controller as we know it was effectively reverse-engineered from a human helmsman. In the 1920s, Nicolas Minorsky watched quartermasters steering the USS New Mexico and noticed they corrected not only for current heading error (P), but also for how long the error had persisted (I) and how fast it was changing (D). His 1922 paper formalized this into the three-term controller — meaning every loop you tune today traces its lineage to one engineer carefully observing sailors on a battleship.</p></div>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Tech Spotlight -->
   <section class="s-blue">
     <div class="sh"><span class="sh-icon">&#128300;</span><h2>Tech Spotlight</h2></div>
-    <div class="sb ai-text"><p class="ai-p">Deterministic Ethernet via OPC UA over TSN (Time-Sensitive Networking) is quietly moving from trade-show demo to real deployment. The idea is simple but powerful: use standard IEEE 802.1 TSN features (time-aware scheduling 802.1Qbv, frame preemption 802.1Qbu, PTP time sync 802.1AS) to carry motion-grade cyclic traffic over the same switched Ethernet fabric as MES data, video, and engineering access. <span id="rm478116" style="display:none">OPC UA PubSub then provides the application-layer pub/sub semantics for I/O, replacing today&#x27;s patchwork of EtherCAT, PROFINET IRT, Sercos III, and CC-Link IE on separate wires. Practically, this means one cable type, one switch infrastructure, and one address space from the drive up to the cloud historian — with guaranteed latency for the control loop and best-effort bandwidth for everything else. Early adopters are in semiconductor fab tooling and packaging machinery, where OEMs want to mix motion and vision on one network. The challenges are real though: TSN-capable switches cost more than plain managed switches, configuration tooling (CNC, Centralized Network Configuration) is immature, and most installed PLCs and drives don&#x27;t yet speak OPC UA FX with TSN. Expect a long coexistence period where TSN islands sit inside traditional fieldbus plants, bridged by gateways.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm478116',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">MQTT Sparkplug B continues to gain traction as the connective tissue of Unified Namespace architectures. Unlike raw MQTT, Sparkplug defines a strict topic namespace, a stateful birth/death certificate mechanism, and a compact Protocol Buffers payload — giving SCADA-like state awareness on top of a pub/sub broker. <span id="rm989156" style="display:none">For a controls engineer, that means an HMI or historian can know instantly when an edge node drops offline, without polling, and new consumers can discover tag metadata automatically on connect. The practical appeal is decoupling: PLCs publish to a broker once, and any number of MES, analytics, or cloud consumers subscribe without touching the PLC program. Vendors like Inductive Automation (Ignition), HiveMQ, and AWS IoT now support Sparkplug natively, and edge gateways from Opto 22, Siemens, and others can translate Modbus/EtherNet-IP into Sparkplug topics. The catch: Sparkplug&#x27;s security model is only as strong as the broker. TLS and client certificate authentication are optional in many deployments, and the libumqtt vulnerability published today is a reminder that MQTT client libraries embedded in gateways can themselves be the weak link. Treat the broker like a Level 3 asset, enforce mutual TLS, and don&#x27;t assume payload compactness means security.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm989156',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
       <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Standards Watch -->
   <section class="s-amber">
     <div class="sh"><span class="sh-icon">&#128203;</span><h2>Standards Watch</h2></div>
-    <div class="sb ai-text"><p class="ai-p">IEC 62443 continues its migration from a loose collection of parts to a tightly integrated series, with IEC 62443-3-2 (security risk assessment for system design) and 62443-4-1 (secure product development lifecycle) now being referenced directly in procurement specifications by major end users in oil &amp; gas, pharma, and utilities. If you&#x27;re specifying new DCS or SIS, expect bid responses to list which Security Levels (SL-T) the vendor can meet per zone — and increasingly, independent ISASecure CSA or SDLA certifications rather than vendor self-attestation. <span id="rm424954" style="display:none">NIST SP 800-82r3 (Guide to OT Security), finalized in 2023, is now being used as the practical implementation companion to NIST CSF 2.0 in US critical infrastructure. It explicitly maps OT-specific controls — safe-state behaviors, patch deferral under safety cases, engineering workstation hardening — to CSF functions, which helps bridge the long-standing gap between IT-centric compliance teams and plant engineering. For European readers, the NIS2 Directive transposition deadlines have passed in most member states, and the first enforcement cases involving manufacturing operators are starting to appear, making 62443-based evidence a practical defense during regulator inquiries.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm424954',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) continues to be the standard most frequently cited by auditors asking for evidence of zone and conduit definitions. If you&#x27;ve never formally documented your zones and conduits, this week&#x27;s Danfoss and Juniper KEV entries are a good forcing function — both are classic conduit-crossing devices whose risk cannot be assessed without that structure in place. <span id="rm127405" style="display:none">ISA/IEC 62443-4-2 (component requirements) is also relevant to today&#x27;s news: the OpenPLC admin-account race condition and the AutomationDirect C-More file-parsing bug both fail CR 1.1 (human user identification) and CR 3.5 (input validation) respectively. When evaluating new controllers or engineering software, asking the vendor for their 62443-4-2 security level claim (and the supporting ISASecure CSA certificate if any) is now a reasonable procurement question rather than a stretch. NIST SP 800-82 Revision 3, finalized in 2023, remains the most accessible free reference for OT security program building, and its mappings to the NIST Cybersecurity Framework 2.0 (released 2024) make it useful when translating OT needs to IT-centric leadership. If you need to justify segmentation budget after a KEV cluster like this week&#x27;s, Section 6 of 800-82r3 on network architecture is the usual ammunition.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm127405',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.isa.org" target="_blank" rel="noopener">ISA &#8599;</a>
       <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC &#8599;</a>
@@ -405,7 +405,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Incident of the Week -->
   <section class="s-red">
     <div class="sh"><span class="dot dr pulse"></span><h2>Incident of the Week</h2></div>
-    <div class="sb ai-text"><p class="ai-p">A useful case to revisit this week is the 2021 Oldsmar, Florida water treatment intrusion — which the FBI&#x27;s subsequent investigation ultimately attributed in part to poor remote access hygiene rather than a sophisticated state actor as initially feared. An attacker accessed the HMI via TeamViewer using a shared password still active after staff departures, and briefly changed the sodium hydroxide setpoint from 100 ppm to 11,100 ppm. <span id="rm212617" style="display:none">An operator watching the screen reverted the change within minutes, and downstream pH alarms would likely have caught it anyway. What made Oldsmar enduringly relevant is how banal the attack chain was: internet-reachable remote access tool, shared credentials, no MFA, flat network, no session recording. There was no zero-day, no custom malware, no ICS-specific tradecraft. The lessons for controls engineers remain: inventory every remote access path into the control network (including the ones vendors installed quietly), eliminate shared accounts, require MFA on anything reaching an HMI or engineering workstation, and make sure safety-critical setpoints have independent high/low alarms and rate-of-change limits in the controller itself — not just in the HMI graphic. The operator saw it because the mouse moved; defense-in-depth should not depend on that.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm212617',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">A worthwhile case to revisit is the 2021 Oldsmar, Florida water treatment intrusion — recently re-analyzed in several conference talks because the forensic picture matured. An operator noticed his mouse cursor move and saw the sodium hydroxide setpoint pushed from 100 ppm to 11,100 ppm via a TeamViewer session on the HMI. <span id="rm165177" style="display:none">The attack was reversed within minutes by the operator, and downstream pH monitoring would have caught it before delivery, but the proximate cause was a shared TeamViewer password, a flat network, and HMIs reachable from the business LAN. Later review suggested the &quot;attack&quot; may actually have been operator error or an authorized remote session misinterpreted, but the exposure it revealed was entirely real — and the same pattern (remote access tools layered on flat OT networks) continues to drive incidents today. The Danfoss AK-SM KEV additions this week fit the same shape: internet-exposed OT devices with weak auth. Lessons for controls engineers: first, remove consumer-grade remote access (TeamViewer, AnyDesk, unmanaged VPN) from any node that can write to a process; second, require named accounts and MFA on any remote OT access path, routed through a jump host; third, treat your safety-case layers (independent pH/conductivity trips, redundant setpoint limits in the PLC itself) as the real defense — cybersecurity is a layer, not the last line.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm165177',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
     </div>
@@ -415,7 +415,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-green">
       <div class="sh"><span class="dot dg"></span><h2>ICS / OT News Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA issued a cluster of ICS advisories this week with direct implications for plant floor engineers. The standout is a CVSS 9.8 stack-based buffer overflow in Danfoss AK-SM 8xxA refrigeration system managers (CVE-2026-129713) affecting versions up to 5.4.0, which allows arbitrary code execution with webserver privileges. <span id="rm13158" style="display:none">These controllers are widely deployed in supermarket and cold-chain refrigeration, and the vulnerability landed alongside three older Danfoss AK-SM 800A flaws (CVE-2025-41450, CVE-2023-25914, CVE-2023-25915) being added to the CISA Known Exploited Vulnerabilities catalog on 25 November — a strong signal that attackers are actively hitting this family. Schneider Electric disclosed a memory corruption vulnerability in EcoStruxure Power Build Rapsody, the switchboard design tool used by electrical panel builders. AutomationDirect&#x27;s C-More EA9 HMI programming software (≤ V6.80) carries CVE-2026-127280, a file-parsing flaw that can lead to arbitrary code execution if an engineer opens a malicious project file — a classic engineering-workstation attack vector. Autonomy Logic&#x27;s OpenPLC Runtime (≤ 4.2.4) has a race condition permitting creation of unauthenticated admin accounts, and libumqtt (≤ 1.1.1), an MQTT library embedded in many IIoT devices, has an integer underflow enabling DoS or memory corruption. On the transportation safety side, Elecbrakes trailer brake controllers have multiple flaws that could let an attacker disable brakes or brake lights remotely. On the broader cyber front, the US Air Force confirmed intruders breached a cloud computing environment, though officials say critical workloads were untouched. SAP confirmed a GitHub compromise via stolen employee tokens with source code reportedly altered — relevant to any site running SAP ERP/MES integrations. Tanker shipping cyberattacks continue to be reported, reinforcing the maritime OT threat narrative. Finally, Wireshark 4.6.10 shipped with 39 vulnerability fixes; worth pushing to your analysis workstations.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm13158',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">CISA published a cluster of ICS advisories relevant to plant floor engineers. The most urgent is a CVSS 9.8 stack-based buffer overflow in Danfoss AK-SM 8xxA refrigeration system managers (≤5.4.0, CVE-2026-129713) that permits arbitrary code execution with webserver privileges. <span id="rm871317" style="display:none">This lands on top of three older Danfoss AK-SM 800A bugs (CVE-2025-41450, CVE-2023-25914/15) that CISA just added to the Known Exploited Vulnerabilities catalog, so the entire AK-SM family deserves immediate attention in supermarket, cold-chain, and food processing environments. Other notable advisories: Schneider Electric EcoStruxure Power Build Rapsody has a memory-corruption flaw in the switchboard design tool; AutomationDirect C-More EA9 programming software (≤V6.80) is vulnerable to malicious project files that can lead to code execution on the engineer&#x27;s workstation; and Autonomy Logic OpenPLC Runtime (≤4.2.4) has a race condition allowing creation of multiple unauthenticated admin accounts. The libumqtt MQTT client library (≤1.1.1) also has an integer underflow (CVSS 8.6) that affects any embedded device or gateway that bundled it. On the safety side, Elecbrakes EB2/VM1/ELBC2000 electric trailer brake controllers have vulnerabilities that would let an attacker disable brake lights or alter braking behaviour — a sharp reminder that &quot;IoT&quot; gear increasingly carries functional safety implications. Away from ICS proper, Wireshark 4.6.10 fixed 39 vulnerabilities (worth updating on engineering laptops), and the HPE Juniper Session Smart Router command-injection CVE-2026-103406 now in KEV is relevant to any site using Juniper SD-WAN to bridge OT networks. For the IT-adjacent threats that commonly spill into OT: a Cacti SQL-injection exploit chain dubbed &quot;4HTTP2SHELL&quot; is being actively exploited — many sites still use Cacti for legacy network monitoring on the OT DMZ. Broadcom VMware vCenter (CVE-2026-123890) auth bypass is also in KEV, directly affecting the hypervisors that run most virtualized HMIs and historians.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm871317',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
         <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -505,7 +505,7 @@ The following versions of Elecbrakes EB2, VM1, ELBC2000 are affecte</p><a class=
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="dot da"></span><h2>CISA Vulnerability Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">The most OT-relevant KEV additions this week are three Danfoss AK-SM 800A Series vulnerabilities (CVE-2025-41450 improper authentication, CVE-2023-25914 path traversal, CVE-2023-25915 command injection) added 25 November. Combined with the new CVE-2026-129713 RCE in the same product family, this is now an actively exploited attack surface across refrigeration estates. <span id="rm740825" style="display:none">If you operate supermarket, cold storage, or pharma cold-chain sites, treat AK-SM exposure as urgent: get these controllers off the public internet immediately, put them behind a firewall with explicit allow-lists, rotate credentials, and schedule firmware updates to the latest Danfoss release. Other KEV entries, while not pure ICS, matter to OT shops. HPE Juniper Session Smart Conductor/Router (CVE-2026-103406) OS command injection affects SD-WAN fabrics that increasingly carry OT traffic between sites. Broadcom VMware vCenter (CVE-2026-123890) authentication bypass is critical for virtualized SCADA, historian, and engineering-workstation hosts. GeoServer flaws (CVE-2026-120705, CVE-2026-129243) are worth checking if you use GIS overlays for pipeline, transmission, or water SCADA. Mitel MiCollab added six KEV entries — relevant where unified comms bridges into operations control rooms.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm740825',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">The headline OT entries in this week&#x27;s KEV additions are the three Danfoss AK-SM 800A vulnerabilities (CVE-2025-41450, CVE-2023-25914, CVE-2023-25915), covering improper authentication, path traversal, and command injection. Combined with the fresh buffer overflow advisory, this signals that threat actors are actively hunting refrigeration and building-management controllers. <span id="rm55446" style="display:none">If you operate AK-SM units, segregate them from the internet immediately, confirm firmware level, and apply Danfoss patches as they are released. Several KEV additions threaten the IT/OT boundary. HPE Juniper Session Smart Router/Conductor (CVE-2026-103406) allows unauthenticated root command execution via a crafted salt minion ID — critical if these devices sit at the plant edge. VMware vCenter (CVE-2026-123890) auth bypass undermines virtualization platforms hosting SCADA, historians, and jump servers. Mitel MiCollab received six new KEV entries covering the AWV component; voice systems often share VLANs or management infrastructure with OT. Practically: patch Danfoss, Juniper SSR, and vCenter this week; verify AK-SM units are not reachable from business networks or the internet (Shodan continues to expose hundreds); and audit engineering workstations for the AutomationDirect C-More EA9 software since malicious project files are a proven pivot into isolated OT networks.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm55446',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
       </div>
@@ -541,58 +541,56 @@ The following versions of Elecbrakes EB2, VM1, ELBC2000 are affecte</p><a class=
 </main>
 
 <footer>
-  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-11-29 16:02 UTC
+  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-11-30 20:00 UTC
   &nbsp;&bull;&nbsp; Summaries by Anthropic Claude
 </footer>
 
 <script>var ACRONYM_DEFS={
   "AI":"Artificial Intelligence \u2014 machine reasoning systems used for process optimisation and diagnostics.",
+  "AWS":"Amazon Web Services cloud computing platform",
   "CISA":"US Cybersecurity and Infrastructure Security Agency responsible for critical infrastructure security.",
-  "CNC":"Computer Numerical Control; automated machine tool controlled by programmed instructions.",
   "CVE":"Common Vulnerabilities and Exposures \u2014 a standardised identifier for disclosed security vulnerabilities.",
   "CVSS":"Common Vulnerability Scoring System \u2014 a 0\u201310 score representing software vulnerability severity.",
   "DCS":"Distributed Control System \u2014 control architecture distributing processing across multiple plant-floor controllers.",
+  "DMZ":"Network zone between internal and external networks for security",
   "ERP":"Enterprise Resource Planning \u2014 business software managing procurement, finance, and production scheduling.",
   "EtherNet/IP":"Ethernet Industrial Protocol \u2014 industrial network standard using standard Ethernet with the Common Industrial Protocol.",
   "FEED":"Front-End Engineering and Design \u2014 the project phase defining scope and cost before detailed design.",
-  "GIS":"Geographic Information System; software for mapping and spatial data analysis.",
   "HART":"Highway Addressable Remote Transducer \u2014 digital communication protocol overlaid on 4-20mA field instrument loops.",
   "historian":"Software (e.g. OSIsoft PI, Aveva) that collects, stores, and retrieves time-series process data.",
   "HMI":"Human-Machine Interface \u2014 the screen or software operators use to interact with a control system.",
+  "HPE":"Hewlett Packard Enterprise technology company",
   "ICS":"Industrial Control System \u2014 umbrella term for SCADA, DCS, PLCs, and related control technologies.",
   "IEC":"International Electrotechnical Commission \u2014 global standards body for electrical and electronic technologies.",
   "IEC 62443":"International standard series for securing industrial automation and control systems.",
   "IED":"Intelligent Electronic Device \u2014 a microprocessor-based relay or controller used in power systems.",
-  "IEEE":"Institute of Electrical and Electronics Engineers; standards organization for technical professionals.",
   "ISA":"International Society of Automation \u2014 professional body publishing industrial automation standards.",
   "ISA-95":"Standard for integrating enterprise ERP systems with manufacturing and control systems.",
   "IT":"Information Technology \u2014 computer systems and networks used to process and store business data.",
   "KEV":"Known Exploited Vulnerabilities \u2014 CISA's catalog of CVEs confirmed actively exploited in the wild.",
+  "LAN":"Local area network connecting devices in limited geographic area",
   "MES":"Manufacturing Execution System \u2014 software tracking and managing plant-floor production in real time.",
-  "MFA":"Multi-Factor Authentication; security requiring multiple verification methods for access.",
+  "MFA":"Multiple authentication factors required for system access",
   "ML":"Machine Learning \u2014 data-driven algorithms that improve with experience, used for soft sensors and fault detection.",
   "Modbus":"Serial communication protocol (1979) widely used for PLC communication over RS-485 and TCP/IP.",
   "MPC":"Model Predictive Control \u2014 advanced strategy optimising multiple variables simultaneously against process constraints.",
-  "MQTT":"Message Queuing Telemetry Transport; lightweight protocol for IoT device communication.",
-  "NIS2":"Network and Information Security Directive 2; EU cybersecurity regulation for critical infrastructure.",
+  "MQTT":"Lightweight publish-subscribe messaging protocol for IoT devices",
   "NIST":"National Institute of Standards and Technology \u2014 US agency publishing widely-adopted cybersecurity frameworks.",
   "OPC":"OLE for Process Control \u2014 standards for data exchange between Windows software and industrial hardware.",
   "OPC-UA":"OPC Unified Architecture \u2014 a platform-independent industrial data-exchange standard.",
-  "OS":"Operating System; software managing computer hardware and application resources.",
   "OT":"Operational Technology \u2014 hardware and software controlling physical devices and industrial processes.",
   "PID":"Proportional-Integral-Derivative controller \u2014 the dominant feedback control algorithm across the process industries.",
   "PLC":"Programmable Logic Controller \u2014 a ruggedised industrial computer that automates electromechanical processes.",
   "Profibus":"Process Field Bus \u2014 fieldbus standard for serial communication in control systems.",
   "Profinet":"Process Field Network \u2014 industrial Ethernet standard for real-time automation communication.",
-  "PTP":"Precision Time Protocol; network protocol for precise clock synchronization across devices.",
-  "RCE":"Remote Code Execution; security vulnerability allowing attackers to run code remotely.",
+  "RCE":"Remote code execution vulnerability allowing unauthorized command execution",
   "RTU":"Remote Terminal Unit \u2014 connects physical field equipment to a SCADA system.",
-  "SAP":"Systems, Applications, and Products; enterprise resource planning software for business operations.",
   "SCADA":"Supervisory Control and Data Acquisition \u2014 software for centrally monitoring and controlling industrial processes.",
-  "SIS":"Safety Instrumented System; independent system preventing hazardous plant conditions.",
+  "SQL":"Structured Query Language for database management and queries",
+  "TLS":"Transport Layer Security encryption protocol for secure communications",
   "TSN":"Time-Sensitive Networking \u2014 IEEE 802.1 Ethernet extensions for deterministic low-latency communication.",
-  "UA":"User Authentication; verification process confirming user identity before system access.",
-  "WAN":"Wide Area Network; computer network spanning large geographic distances.",
+  "VPN":"Virtual private network providing encrypted remote access",
+  "WAN":"Wide area network connecting devices across large geographic distances",
   "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments."
 };
 (function(){
