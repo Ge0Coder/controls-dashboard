@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Controls Engineering Daily &#8212; 2026-12-10 23:47 UTC</title>
+  <title>Controls Engineering Daily &#8212; 2026-12-12 00:14 UTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap" rel="stylesheet">
   <style>:root{
@@ -285,7 +285,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
 
 <div class="heat-strip red">
   <span class="heat-label">&#9888; RED</span>
-  <span>New ICS malware &#x27;Turntag&#x27; hits 2,000+ PLCs worldwide; NemesIIS (.NET) under mass exploitation; multiple critical ICS advisories.</span>
+  <span>Critical 9.9 CVSS Sungrow Logger1000A flaws plus actively exploited NemesIIS/.NET RCE drive an elevated OT threat posture.</span>
 </div>
 
 <header>
@@ -296,7 +296,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   </div>
   <div class="hero-right">
     <button class="theme-btn" id="themeBtn">&#9728; Light</button>
-    <span class="ts">Built 2026-12-10 23:47 UTC<br>Anthropic Claude</span>
+    <span class="ts">Built 2026-12-12 00:14 UTC<br>Anthropic Claude</span>
   </div>
 </header>
 
@@ -304,7 +304,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="stat-card">
     <span class="stat-icon">&#128737;</span>
     <div>
-      <div class="stat-val amber">46</div>
+      <div class="stat-val amber">47</div>
       <div class="stat-lbl">KEVs this month</div>
     </div>
   </div>
@@ -336,9 +336,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="briefing-head">
       <span>&#9728;</span>
       <span class="briefing-label">Morning Briefing</span>
-      <span class="briefing-date">2026-12-10 23:47 UTC</span>
+      <span class="briefing-date">2026-12-12 00:14 UTC</span>
     </div>
-    <div class="briefing-body"><p>Patch and hunt today. A new ICS malware family called Turntag has reportedly compromised 2,000+ PLCs worldwide, and simultaneously the NemesIIS .NET/IIS flaws are being mass-exploited — meaning both your controllers and your Windows-based HMI/historian servers are in active-threat territory this morning. Prioritize the emergency Microsoft IIS out-of-band patch (CVE-2026-105519), the Fortinet FortiManager KEV (CVE-2026-147577) at your IT/OT boundary, and the CVSS 9.9 Sungrow Logger1000A advisory if you operate solar assets. If you cannot patch within the day, isolate: no inbound from corporate to engineering VLANs, and verify your PLC project backups are current and offline.</p></div>
+    <div class="briefing-body"><p>The single most important item today is the stack of critical ICS advisories combined with actively exploited Microsoft IIS and .NET flaws now on the KEV list. If you run Sungrow Logger1000A, CyberPower PPBE, or any Windows host with IIS or ASP.NET in your OT environment, this weekend is a patching weekend — the .NET bug (CVE-2026-142748) is already being used by ransomware crews. Confirm your perimeter Fortinet and Palo Alto firewalls are on patched releases before Monday, and if you operate solar PV sites, pull the Sungrow advisory and check your logger firmware versions against the fixed release list today.</p></div>
   </div>
 </div>
 
@@ -367,7 +367,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Knowledge Bite -->
   <section class="s-green">
     <div class="sh"><span class="sh-icon">&#128161;</span><h2>Today&#39;s Knowledge Bite</h2></div>
-    <div class="sb"><div class="fact-box"><p>The Sparkplug B specification, now widely used with MQTT in modern plants, defines a &#x27;birth/death certificate&#x27; pattern for devices — every publisher announces its tag schema on connect and registers a Last Will message so subscribers immediately know when it drops offline. This eliminates the classic SCADA problem of stale data being treated as valid, a failure mode that contributed to several real-world process upsets in the polling era.</p></div></div>
+    <div class="sb"><div class="fact-box"><p>The Sungrow Logger1000A advisory is a reminder that distributed energy resources (DER) have quietly become one of the largest categories of internet-exposed ICS assets in the world — Shodan routinely indexes more exposed solar inverters and loggers than exposed PLCs. A single hard-coded credential in a popular data logger can affect gigawatts of generation capacity spread across thousands of unrelated sites, with no central operator able to coordinate patching.</p></div></div>
   </section>
 
   <!-- Engineering Curiosity -->
@@ -376,7 +376,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="sb">
       <div class="curiosity-box">
         <div class="curiosity-icon">&#9883;</div>
-        <div class="curiosity-body ai-text"><p>The PID controller&#x27;s integral term exists because of a 19th-century shipping problem. Elmer Sperry and Nicholas Minorsky&#x27;s work on automatic ship steering in the 1920s showed that proportional-only control left a persistent heading offset in crosswinds — the helmsman would unconsciously add a &#x27;bias&#x27; to hold course. Minorsky&#x27;s 1922 paper formalized that bias as the integral of error over time, and the three-term controller we draw on every P&amp;ID today was essentially born trying to keep the USS New Mexico pointed in the right direction.</p></div>
+        <div class="curiosity-body ai-text"><p>The PID controller&#x27;s integral term traces back not to electronics but to 18th-century ship steering: Nicolas Minorsky formalised three-term control in 1922 by watching how helmsmen on the USS New Mexico corrected for persistent weather helm, intuitively adding an offset proportional to the accumulated error. His paper predated the first commercial pneumatic PID controllers by over a decade. So every time you tune an integral gain to kill steady-state offset, you&#x27;re reproducing the muscle memory of a sailor fighting a crosswind a century ago.</p></div>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Tech Spotlight -->
   <section class="s-blue">
     <div class="sh"><span class="sh-icon">&#128300;</span><h2>Tech Spotlight</h2></div>
-    <div class="sb ai-text"><p class="ai-p">Today&#x27;s spotlight is on Unified Namespace (UNS) architectures built on MQTT/Sparkplug B. Rather than point-to-point OPC connections between every HMI, historian, MES, and cloud service, a UNS treats a single MQTT broker (or federated brokers) as the authoritative, real-time event bus for the entire enterprise. <span id="rm486890" style="display:none">Every device publishes its state once, hierarchically namespaced (Enterprise/Site/Area/Line/Cell/Device), and any consumer subscribes to what it needs. The result is a dramatic reduction in integration complexity — you go from N-squared connections to N. For controls engineers, the practical implications are significant. Adding a new analytics platform or digital twin no longer requires an OPC tag mapping project; it just subscribes. Edge compute nodes can run local logic without round-tripping to the cloud. But adoption challenges are real: brokers become critical infrastructure requiring HA clustering, topic governance is a discipline most plants haven&#x27;t developed, and — as today&#x27;s Cirrus Link advisory shows — the MQTT ecosystem is young enough that vulnerabilities in connector modules are still routine. Treat your broker like you would a DCS controller: segmented, monitored, patched, and backed up.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm486890',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">This week&#x27;s spotlight is OPC UA PubSub over MQTT, which is quietly becoming the default integration pattern for brownfield-to-cloud data flows. Unlike classical client/server OPC UA, PubSub decouples publishers (PLCs, gateways) from subscribers (historians, cloud analytics) via a broker, which maps cleanly onto the Unified Namespace concept many plants are now adopting. <span id="rm712086" style="display:none">The OPC Foundation&#x27;s work with Sparkplug-style payloads means you can get strongly-typed, self-describing data without the heavy session overhead of classic OPC UA. The practical appeal for controls engineers is that one gateway can fan out the same tag set to a plant historian, a corporate data lake, and an edge analytics container without configuring point-to-point connections. It also plays nicely with ISA-95 layered architectures because the broker becomes the enforcement point for zone boundaries. The challenges are real, though. Broker sizing and QoS behaviour under backpressure is poorly understood by most integrators, certificate lifecycle management across hundreds of edge publishers is nontrivial, and this week&#x27;s Cirrus Link MQTT Engine DoS advisory shows that the broker-side stack is now a legitimate attack surface. If you&#x27;re deploying it, treat the broker like any other critical shared service: redundant, monitored, patched on a defined cadence, and segmented from untrusted publishers.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm712086',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
       <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Standards Watch -->
   <section class="s-amber">
     <div class="sh"><span class="sh-icon">&#128203;</span><h2>Standards Watch</h2></div>
-    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) continues to be the standard most engineers encounter when a cyber insurer or auditor arrives on site. A point worth re-emphasizing given today&#x27;s Turntag news: the standard&#x27;s concept of Zones and Conduits is not just paperwork. <span id="rm61422" style="display:none">If your PLC network is defined as a zone with documented conduits, then an incident like a new ICS malware strain becomes a scoped containment exercise rather than an enterprise-wide panic. Sites that skipped the zone/conduit modeling step are typically the ones that cannot answer &#x27;is this PLC reachable from the compromised workstation?&#x27; in under an hour. On the NIST side, CSF 2.0&#x27;s &#x27;Govern&#x27; function is increasingly being cited in OT audits, pushing operators to formally document who owns PLC firmware patch decisions — historically a gray area between controls engineering, IT, and the OEM. Combined with the SEC&#x27;s cyber disclosure rules now in their third year, publicly traded manufacturers are quietly moving OT patching cadence from &#x27;at the next turnaround&#x27; to defined quarterly windows. Expect your management of change process to be asked about this at your next audit.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm61422',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) continues to gain traction as the de facto reference for zone-and-conduit documentation during greenfield projects, and increasingly in audits of existing plants. If you haven&#x27;t formally produced a zone/conduit diagram with target security levels (SL-Ts) for your facility, this is the standard your next auditor or cyber insurer will ask about. <span id="rm237299" style="display:none">The companion 62443-3-3 defines the actual technical requirements per security level — useful as a checklist when writing procurement specs for new PLCs or HMIs. NIST SP 800-82 Rev 3 (Guide to OT Security), finalised in 2023, remains the most accessible government-published reference for OT-specific controls and is now being cited in US federal procurement language for critical infrastructure. It explicitly maps to the NIST Cybersecurity Framework 2.0, which adds the &quot;Govern&quot; function — relevant because many plants have historically treated OT cyber as a purely technical problem rather than one requiring board-level governance, exactly the point raised in this week&#x27;s SecurityWeek piece on recovery time. Worth watching: ISA/IEC 62443-2-1 is undergoing revision to align better with the 3-x technical parts, with more concrete requirements around asset inventory, patching, and incident response for asset owners rather than vendors. Expect to see this reflected in RFP language and insurer questionnaires through 2027.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm237299',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.isa.org" target="_blank" rel="noopener">ISA &#8599;</a>
       <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC &#8599;</a>
@@ -405,7 +405,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Incident of the Week -->
   <section class="s-red">
     <div class="sh"><span class="dot dr pulse"></span><h2>Incident of the Week</h2></div>
-    <div class="sb ai-text"><p class="ai-p">This week&#x27;s spotlight is the &#x27;Turntag&#x27; ICS malware campaign itself, now being described as the 10th publicly documented ICS-targeting malware family (joining Stuxnet, Havex, BlackEnergy2, Industroyer, Triton, Industroyer2, Incontroller/PIPEDREAM, COSMICENERGY, and FrostyGoop). Early reporting indicates Turntag was deployed against more than 2,000 PLCs across multiple sectors and geographies. <span id="rm739715" style="display:none">Initial access vectors appear to involve exposed engineering interfaces and compromised vendor remote-access paths rather than a novel zero-day — consistent with how most prior ICS malware families reached their targets. The key lessons for controls engineers are familiar but urgent. First, assume your engineering workstation is the crown jewel: it has the project files, the passwords, and the network reachability that malware needs — treat it accordingly with application allowlisting and no email or web browsing. Second, inventory every PLC&#x27;s exposure: Shodan and Censys regularly surface controllers that &#x27;shouldn&#x27;t&#x27; be reachable because of forgotten cellular modems, 4G remote-support gateways, or misconfigured firewall rules left over from a commissioning trip. Third, maintain known-good project backups offline — if Turntag or a successor modifies logic, your recovery time is entirely a function of whether you can trust and restore a baseline.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm739715',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">A fitting case to revisit this week, given the Sungrow advisory, is the 2024 Deye/Solarman inverter incident, where researchers demonstrated that cloud-managed PV inverters across multiple vendors could be remotely controlled or shut down via weak cloud API authentication and shared credentials. In parallel, European grid operators publicly flagged concerns about the aggregate generation capacity managed through foreign-controlled inverter clouds — a situation that led to regulatory proposals in several EU states. <span id="rm156728" style="display:none">What happened technically was mundane: hard-coded or weakly scoped credentials in the vendor cloud allowed cross-tenant access, and inverters trusted cloud commands without local policy enforcement. No zero-day was needed. The impact potential was significant because even a small percentage of simultaneously tripped inverters can create frequency excursions on a weakly interconnected grid. Three lessons for controls engineers: first, treat vendor cloud connections as untrusted conduits and apply local interlocks that constrain what remote commands can actually do (ramp limits, curtailment ceilings, no hard shutdown). Second, inventory every device that phones home — including DER, UPS, and HVAC — because these are now part of your attack surface. Third, push vendors on their software bill of materials and credential management practices during procurement; this week&#x27;s Sungrow advisory shows the problem is far from solved.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm156728',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
     </div>
@@ -415,7 +415,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-green">
       <div class="sh"><span class="dot dg"></span><h2>ICS / OT News Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">The headline story for plant floor engineers today is the disclosure of &#x27;Turntag,&#x27; only the 10th publicly documented piece of ICS-specific malware. Reports indicate it has already touched more than 2,000 programmable logic controllers worldwide. <span id="rm930920" style="display:none">While vendor and protocol details are still emerging, the sheer scale — comparable to earlier Industroyer or PIPEDREAM-class campaigns in reach, if not impact — means every site with internet-exposed or flat-networked PLCs should assume it is in scope until proven otherwise. Hunt for unexplained program changes, new logic blocks, and unusual outbound traffic from engineering workstations. CISA pushed a heavy batch of ICS advisories. The Sungrow Logger1000A (CVSS 9.9) has hard-coded credentials and hidden functionality — this is a widely deployed solar inverter data logger, so renewables operators should isolate it immediately. CyberPower PowerPanel Business Edition 4.12.4 (CVSS 9.1) has an unrestricted file upload leading to RCE, affecting UPS fleets commonly used in control rooms and server cabinets. Cirrus Link&#x27;s MQTT Engine/AWS Injector modules for Inductive Automation Ignition are vulnerable to DoS — notable because Sparkplug/MQTT architectures are rapidly displacing traditional polling in many greenfield builds. Sunhillo Sureline (air traffic surveillance) and Systerel S2OPC (an open-source OPC UA stack) round out the list. On the IT side bleeding into OT, &#x27;NemesIIS&#x27; (CVE-2026-142748) in the ASP.NET dynamic compilation pipeline is now under mass exploitation, with 2,200+ servers compromised. Microsoft issued an out-of-band patch overnight for a related IIS path-equivalence RCE (CVE-2026-105519). Any HMI, historian, or MES component running on IIS (think FactoryTalk VantagePoint, Wonderware/AVEVA web portals, GE Proficy) needs urgent attention. Fortinet also confirmed in-the-wild exploitation of FortiManager CVE-2026-147577 — if your OT perimeter firewalls are centrally managed by FortiManager, patch today. Finally, Nestlé confirmed a data breach affecting employee and consumer data, and AI-assisted attacks have knocked unemployment portals offline in multiple U.S. states — a reminder that LLM-driven attack tooling is now operational, not theoretical, and the Linux kernel BPF race condition (CVE-2026-52910) was reportedly discovered and weaponized with LLM assistance.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm930920',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">CISA issued a heavy batch of ICS advisories this week, led by a critical-severity set of four vulnerabilities (CVSS 9.9) in Sungrow Logger1000A data loggers used widely in solar PV plants. The flaws include hard-coded credentials and hidden functionality that could allow full device takeover — a serious concern given these devices routinely sit on internet-exposed renewable energy sites. <span id="rm839699" style="display:none">Alongside Sungrow, CyberPower PowerPanel Business Edition (9.1) suffers unrestricted file upload leading to RCE, directly threatening UPS management servers common in control rooms and small data closets. Two advisories hit mainstream SCADA stacks. Cirrus Link&#x27;s MQTT Engine, AWS Injector and related modules for Inductive Automation Ignition are vulnerable to denial-of-service conditions — relevant to any site using Sparkplug-based MQTT brokering. Systerel&#x27;s S2OPC, a widely embedded open-source OPC UA stack, has a missing-authentication flaw in discovery (CVE-2026-142466) that could let an attacker forge discovery entries and steer clients toward malicious endpoints. Sunhillo Sureline (air traffic surveillance relay) and Dynon SkyView HDX avionics round out a week heavy on safety-adjacent systems. On the IT side spilling into OT, SANS ISC has just downgraded Infocon back to Green after the NemesIIS / IIS2Bleed storm, but Microsoft pushed an out-of-band patch for a new IIS path-equivalence bug (CVE-2026-105519) that is already being exploited. Combined with the actively exploited .NET Framework ASP.NET compilation flaw (CVE-2026-142748, confirmed ransomware use), any Windows-hosted historian, MES, or engineering workstation running IIS or ASP.NET pages is directly in scope. Patch cycles on OT Windows hosts need to move faster than usual this month. In broader news, authorities dismantled the Chaos ransomware infrastructure with arrests in Ukraine, GitHub confirmed customer data theft from its May breach, and IBM is scaling up post-quantum crypto services — a reminder that long-lived OT certificates and firmware signing keys will need a migration plan sooner than most plants have budgeted for.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm839699',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
         <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -495,7 +495,7 @@ Sureline &amp;lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="dot da"></span><h2>CISA Vulnerability Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA added 15 vulnerabilities to the KEV catalog over the past week, several of which directly threaten OT perimeter and management infrastructure. The Fortinet FortiAnalyzer/FortiManager improper authentication flaw (CVE-2026-147577) is the most urgent for OT teams — these devices sit at the IT/OT boundary in countless plants, and unauthenticated admin command execution means a successful attacker owns your segmentation. <span id="rm667738" style="display:none">Palo Alto PAN-OS SAML signature verification (CVE-2026-0342) and F5 BIG-IP APM (CVE-2026-145717) similarly threaten the remote-access path engineers rely on for vendor support and on-call response. On the Microsoft side, the NemesIIS .NET Framework flaw (CVE-2026-142748, confirmed ransomware exploitation), the new IIS path-equivalence RCE (CVE-2026-105519), Exchange OWA stored-XSS (CVE-2026-145693), and Azure APIM authorization bypass (CVE-2026-139934) collectively mean any plant running Windows-based SCADA, historian, or engineering workstation touching IIS needs an emergency patch cycle. The Linux kernel BPF race condition (CVE-2026-52910) matters for Linux-based edge gateways and data diodes. Practical remediation: prioritize FortiManager, PAN-OS, and any IIS-hosted HMI/historian servers first; verify no engineering workstations are reachable from corporate without jump-host enforcement; and audit MQTT broker configurations in light of today&#x27;s Cirrus Link advisory.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm667738',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">The KEV catalog saw a flurry of additions directly relevant to OT-adjacent infrastructure. CVE-2026-105519 (IIS path equivalence RCE) and CVE-2026-142748 (.NET Framework ASP.NET RCE, with known ransomware use) are the two most urgent — both unauthenticated, network-reachable, and commonly present on historian, reporting, and thin-client servers in plants. <span id="rm680385" style="display:none">Microsoft&#x27;s out-of-band patch should be deployed to any Windows Server running IIS in your DMZ or Level 3 zone this weekend if not already done. Fortinet FortiAnalyzer/FortiManager (CVE-2026-147577) and Palo Alto PAN-OS SAML (CVE-2026-0342) both expose perimeter devices that often front OT networks; treat these as higher priority than typical firewall patches because the authentication bypass is pre-auth. F5 BIG-IP APM (CVE-2026-145717) similarly affects remote-access gateways many sites use for vendor support tunnels. JetBrains TeamCity and Cisco Secure Email Gateway round out the list — less direct to OT, but worth checking if your engineering build pipelines or corporate mail relays sit on shared infrastructure. Practically: prioritise the IIS and .NET patches on any Level 3/3.5 Windows host this weekend, verify your perimeter firewall versions against the Fortinet and Palo Alto KEV entries, and audit any vendor remote-access paths relying on F5 APM VDI profiles.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm680385',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
       </div>
@@ -507,7 +507,7 @@ Sureline &amp;lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2
     <section class="s-red">
       <div class="sh">
         <span class="dot dr pulse"></span>
-        <h2>CISA KEV &mdash; 46 entries &middot; last 30 days</h2>
+        <h2>CISA KEV &mdash; 47 entries &middot; last 30 days</h2>
       </div>
       <div class="sb" style="overflow-x:auto">
         <table>
@@ -517,9 +517,9 @@ Sureline &amp;lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2
               <th>Vendor</th><th>Product</th><th>Vulnerability</th>
             </tr>
           </thead>
-          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-136858</span></td><td>2026-12-10</td><td>JetBrains</td><td>TeamCity</td><td>JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vu</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-147577</span></td><td>2026-12-10</td><td>Fortinet</td><td>FortiAnalyzer and FortiManager</td><td>Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulner</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-0342</span></td><td>2026-12-10</td><td>Palo Alto Networks</td><td>PAN-OS</td><td>Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vuln</td></tr></tbody>
+          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-140097</span></td><td>2026-12-11</td><td>Vite</td><td>Vite</td><td>Vite Improper Encoding or Escaping of Output Vulnerability</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-136858</span></td><td>2026-12-10</td><td>JetBrains</td><td>TeamCity</td><td>JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vu</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-147577</span></td><td>2026-12-10</td><td>Fortinet</td><td>FortiAnalyzer and FortiManager</td><td>Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulner</td></tr></tbody>
         </table>
       </div>
       <div class="sec-foot">
@@ -531,71 +531,69 @@ Sureline &amp;lt;9.1.5 (CVE-2026-105819, CVE-2026-112350, CVE-2026-112351, CVE-2
 </main>
 
 <footer>
-  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-10 23:47 UTC
+  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-12 00:14 UTC
   &nbsp;&bull;&nbsp; Summaries by Anthropic Claude
 </footer>
 
 <script>var ACRONYM_DEFS={
   "AI":"Artificial Intelligence \u2014 machine reasoning systems used for process optimisation and diagnostics.",
-  "APIM":"API Management platform for publishing, managing, and securing application programming interfaces",
-  "APM":"Application Performance Monitoring tools tracking software application performance and diagnostics",
-  "ASP":"Active Server Pages technology for building dynamic web applications",
-  "AVEVA":"Industrial software company providing engineering and operations solutions",
-  "AWS":"Amazon Web Services cloud computing platform",
-  "BPF":"Berkeley Packet Filter technology for in-kernel packet processing",
+  "API":"Application Programming Interface enabling software components to communicate and exchange data.",
+  "APM":"Application Performance Monitoring tracking software application performance and user experience metrics.",
+  "ASP":"Active Server Pages server-side scripting technology for dynamic web application development.",
+  "AWS":"Amazon Web Services cloud computing platform providing infrastructure and services on-demand.",
   "CISA":"US Cybersecurity and Infrastructure Security Agency responsible for critical infrastructure security.",
-  "CSF":"Critical Success Factor defining essential objectives for organizational success",
   "CVE":"Common Vulnerabilities and Exposures \u2014 a standardised identifier for disclosed security vulnerabilities.",
   "CVSS":"Common Vulnerability Scoring System \u2014 a 0\u201310 score representing software vulnerability severity.",
   "DCS":"Distributed Control System \u2014 control architecture distributing processing across multiple plant-floor controllers.",
+  "DER":"Distributed Energy Resources decentralized power generation connected to electrical distribution networks.",
+  "DMZ":"Demilitarized Zone network segment isolating internal networks from untrusted external networks.",
   "ERP":"Enterprise Resource Planning \u2014 business software managing procurement, finance, and production scheduling.",
   "EtherNet/IP":"Ethernet Industrial Protocol \u2014 industrial network standard using standard Ethernet with the Common Industrial Protocol.",
-  "F5":"Network security and application delivery solutions company",
+  "F5":"F5 Networks load balancing and application delivery controller for traffic management.",
   "FEED":"Front-End Engineering and Design \u2014 the project phase defining scope and cost before detailed design.",
-  "GE":"General Electric industrial conglomerate",
-  "HA":"High Availability system design ensuring continuous operation without downtime",
   "HART":"Highway Addressable Remote Transducer \u2014 digital communication protocol overlaid on 4-20mA field instrument loops.",
+  "HDX":"High Definition Experience Citrix technology delivering optimized remote desktop and application performance.",
   "historian":"Software (e.g. OSIsoft PI, Aveva) that collects, stores, and retrieves time-series process data.",
   "HMI":"Human-Machine Interface \u2014 the screen or software operators use to interact with a control system.",
+  "HVAC":"Heating, Ventilation, and Air Conditioning system controlling building environmental conditions.",
+  "IBM":"International Business Machines technology corporation producing enterprise hardware and software solutions.",
   "ICS":"Industrial Control System \u2014 umbrella term for SCADA, DCS, PLCs, and related control technologies.",
   "IEC":"International Electrotechnical Commission \u2014 global standards body for electrical and electronic technologies.",
   "IEC 62443":"International standard series for securing industrial automation and control systems.",
   "IED":"Intelligent Electronic Device \u2014 a microprocessor-based relay or controller used in power systems.",
-  "IIS":"Internet Information Services web server software",
+  "IIS":"Internet Information Services Microsoft web server hosting and managing web applications.",
   "ISA":"International Society of Automation \u2014 professional body publishing industrial automation standards.",
   "ISA-95":"Standard for integrating enterprise ERP systems with manufacturing and control systems.",
   "IT":"Information Technology \u2014 computer systems and networks used to process and store business data.",
   "KEV":"Known Exploited Vulnerabilities \u2014 CISA's catalog of CVEs confirmed actively exploited in the wild.",
-  "LLM":"Large Language Model artificial intelligence system",
   "MES":"Manufacturing Execution System \u2014 software tracking and managing plant-floor production in real time.",
   "ML":"Machine Learning \u2014 data-driven algorithms that improve with experience, used for soft sensors and fault detection.",
   "Modbus":"Serial communication protocol (1979) widely used for PLC communication over RS-485 and TCP/IP.",
   "MPC":"Model Predictive Control \u2014 advanced strategy optimising multiple variables simultaneously against process constraints.",
-  "MQTT":"Message Queuing Telemetry Transport lightweight IoT messaging protocol",
+  "MQTT":"Message Queuing Telemetry Transport lightweight publish-subscribe protocol for IoT device communication.",
   "NIST":"National Institute of Standards and Technology \u2014 US agency publishing widely-adopted cybersecurity frameworks.",
-  "OEM":"Original Equipment Manufacturer producing products for other companies",
   "OPC":"OLE for Process Control \u2014 standards for data exchange between Windows software and industrial hardware.",
   "OPC-UA":"OPC Unified Architecture \u2014 a platform-independent industrial data-exchange standard.",
-  "OS":"Operating System managing computer hardware and software resources",
+  "OS":"Operating System software managing computer hardware and providing application execution environment.",
   "OT":"Operational Technology \u2014 hardware and software controlling physical devices and industrial processes.",
-  "OWA":"Outlook Web Access email application",
-  "PAN":"Personal Area Network short-range wireless network",
+  "PAN":"Personal Area Network wireless network connecting personal devices within short range.",
   "PID":"Proportional-Integral-Derivative controller \u2014 the dominant feedback control algorithm across the process industries.",
   "PLC":"Programmable Logic Controller \u2014 a ruggedised industrial computer that automates electromechanical processes.",
   "Profibus":"Process Field Bus \u2014 fieldbus standard for serial communication in control systems.",
   "Profinet":"Process Field Network \u2014 industrial Ethernet standard for real-time automation communication.",
-  "RCE":"Remote Code Execution security vulnerability allowing unauthorized command execution",
+  "PV":"Photovoltaic solar technology converting sunlight directly into electrical power.",
+  "RCE":"Remote Code Execution security vulnerability allowing attackers to run arbitrary code remotely.",
+  "RFP":"Request for Proposal formal procurement document soliciting vendor bids for products/services.",
   "RTU":"Remote Terminal Unit \u2014 connects physical field equipment to a SCADA system.",
-  "S2OPC":"OPC server-to-server communication standard for industrial data exchange",
-  "SAML":"Security Assertion Markup Language single sign-on authentication protocol",
+  "S2OPC":"Secure Scalable OPC secure industrial communication standard for interoperable data exchange.",
+  "SAML":"Security Assertion Markup Language XML-based authentication protocol enabling single sign-on.",
+  "SANS":"SysAdmin, Audit, Network, Security cybersecurity training and research organization.",
   "SCADA":"Supervisory Control and Data Acquisition \u2014 software for centrally monitoring and controlling industrial processes.",
   "TSN":"Time-Sensitive Networking \u2014 IEEE 802.1 Ethernet extensions for deterministic low-latency communication.",
-  "UA":"User Agent software identifying client application in network communication",
-  "UNS":"Unified Namespace single source of truth data architecture",
-  "UPS":"Uninterruptible Power Supply backup power system",
-  "USS":"Uncompressed Secure Streams OPC UA real-time communication protocol",
-  "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments.",
-  "XSS":"Cross-Site Scripting security vulnerability injecting malicious scripts into web pages"
+  "UA":"User Agent software identifying client type accessing web services or applications.",
+  "UPS":"Uninterruptible Power Supply battery backup system providing power during electrical outages.",
+  "VDI":"Virtual Desktop Infrastructure technology delivering desktop environments from centralized servers remotely.",
+  "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments."
 };
 (function(){
   var html=document.documentElement,btn=document.getElementById('themeBtn');
