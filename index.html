@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Controls Engineering Daily &#8212; 2026-12-17 14:00 UTC</title>
+  <title>Controls Engineering Daily &#8212; 2026-12-18 13:41 UTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap" rel="stylesheet">
   <style>:root{
@@ -283,9 +283,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
 </head>
 <body>
 
-<div class="heat-strip red">
-  <span class="heat-label">&#9888; RED</span>
-  <span>Heavy Siemens S7-1500 advisory cluster, active exploitation of Cisco ASA/FTD and FortiWeb, and a massive KEV catalog refresh.</span>
+<div class="heat-strip amber">
+  <span class="heat-label">&#9888; AMBER</span>
+  <span>Multiple critical ICS advisories (CVSS 9.8–10) on edge network gear plus a surge of KEV additions warrant elevated vigilance.</span>
 </div>
 
 <header>
@@ -296,7 +296,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   </div>
   <div class="hero-right">
     <button class="theme-btn" id="themeBtn">&#9728; Light</button>
-    <span class="ts">Built 2026-12-17 14:00 UTC<br>Anthropic Claude</span>
+    <span class="ts">Built 2026-12-18 13:41 UTC<br>Anthropic Claude</span>
   </div>
 </header>
 
@@ -304,7 +304,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="stat-card">
     <span class="stat-icon">&#128737;</span>
     <div>
-      <div class="stat-val amber">68</div>
+      <div class="stat-val amber">67</div>
       <div class="stat-lbl">KEVs this month</div>
     </div>
   </div>
@@ -318,7 +318,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="stat-card">
     <span class="stat-icon">&#128308;</span>
     <div>
-      <div class="stat-val red">2</div>
+      <div class="stat-val red">1</div>
       <div class="stat-lbl">Critical (ransomware)</div>
     </div>
   </div>
@@ -336,9 +336,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="briefing-head">
       <span>&#9728;</span>
       <span class="briefing-label">Morning Briefing</span>
-      <span class="briefing-date">2026-12-17 14:00 UTC</span>
+      <span class="briefing-date">2026-12-18 13:41 UTC</span>
     </div>
-    <div class="briefing-body"><p>Siemens dropped six ICS advisories today and the big ones are on the S7-1500: two unauthenticated memory-disclosure/DoS bugs in PUT/GET and BRCV, plus HTTP request smuggling and CSRF flaws in the integrated web server that can be chained into unauthorised PLC variable writes. If you run S7-1500s with PUT/GET enabled or the web server reachable from engineering networks, prioritise the firmware updates and verify PUT/GET is disabled wherever the HMI/SCADA integration allows. Meanwhile, Cisco ASA/FTD and Fortinet FortiWeb are under active exploitation at the IT/OT boundary — patch those appliances today, not next maintenance window.</p></div>
+    <div class="briefing-body"><p>Today&#x27;s biggest signal is a cluster of CVSS 9.8–10.0 ICS advisories against edge devices that hide in plain sight on OT networks — Tycon power controllers, Lantronix EDS5000 serial servers, LPD-MAX Modbus gateways, and three consumer-grade routers commonly used at remote sites. Combined with actively exploited flaws in Barracuda ESG, SonicWall SMA 1000, and Ping Identity PingAM at the IT/OT boundary, the perimeter is the story this week. Pull your asset inventory and search for these specific models in substations, skids, and contractor-installed cellular links. If you find them exposed, assume compromise is possible until firmware is verified current.</p></div>
   </div>
 </div>
 
@@ -356,10 +356,10 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="sh-icon">&#128225;</span><h2>Vendor Threat Radar</h2></div>
-      <div class="vendor-grid"><div class="vendor-node active"><div class="vendor-indicator"></div><div class="vendor-name">Siemens</div><div class="vendor-count">6 mentions</div></div>
+      <div class="vendor-grid"><div class="vendor-node"><div class="vendor-indicator"></div><div class="vendor-name">Siemens</div><div class="vendor-count">No mentions</div></div>
 <div class="vendor-node"><div class="vendor-indicator"></div><div class="vendor-name">Rockwell</div><div class="vendor-count">No mentions</div></div>
 <div class="vendor-node"><div class="vendor-indicator"></div><div class="vendor-name">Schneider</div><div class="vendor-count">No mentions</div></div>
-<div class="vendor-node active"><div class="vendor-indicator"></div><div class="vendor-name">ABB</div><div class="vendor-count">1 mention</div></div>
+<div class="vendor-node"><div class="vendor-indicator"></div><div class="vendor-name">ABB</div><div class="vendor-count">No mentions</div></div>
 <div class="vendor-node"><div class="vendor-indicator"></div><div class="vendor-name">Honeywell</div><div class="vendor-count">No mentions</div></div></div>
     </section>
   </div>
@@ -367,7 +367,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Knowledge Bite -->
   <section class="s-green">
     <div class="sh"><span class="sh-icon">&#128161;</span><h2>Today&#39;s Knowledge Bite</h2></div>
-    <div class="sb"><div class="fact-box"><p>The SIMATIC S7-1500&#x27;s PUT/GET protocol — still a common attack surface in the advisories released today — is a holdover from the S7-300/400 era, originally designed in the 1990s when the assumption was that anyone on the industrial Ethernet segment was authorised by definition. Siemens has recommended disabling PUT/GET by default since the S7-1200 launch, yet most SCADA/HMI integrations still enable it because turning it off breaks legacy tag-based reads. It is one of the clearest examples of how a 30-year-old design assumption keeps writing cheques modern firmware has to cash.</p></div></div>
+    <div class="sb"><div class="fact-box"><p>The Lantronix serial-to-Ethernet product line, including the EDS5000 family in today&#x27;s advisory, traces its lineage back to the original Lantronix MSS100 from the late 1990s — one of the first devices that let engineers put a legacy RS-232 PLC or drive onto Ethernet without rewriting firmware. Nearly thirty years later those devices are still shipping into new greenfield projects, which is why a single root-level flaw in the firmware can touch everything from a 1980s weigh scale to a brand-new battery storage site.</p></div></div>
   </section>
 
   <!-- Engineering Curiosity -->
@@ -376,7 +376,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="sb">
       <div class="curiosity-box">
         <div class="curiosity-icon">&#9883;</div>
-        <div class="curiosity-body ai-text"><p>The PID controller we all take for granted was formalised not in a factory but on a US Navy ship. Nicolas Minorsky published his analysis of automatic ship steering in 1922 after watching helmsmen on the USS New Mexico, observing that a good helmsman did not just react to heading error — he anticipated how fast the error was changing and remembered how long it had been off course. That observation of human behaviour, not a mathematical derivation, is where the derivative and integral terms came from. Every tuning session you have ever done is, in a sense, trying to replicate what an attentive sailor did by instinct a century ago.</p></div>
+        <div class="curiosity-body ai-text"><p>The PID controller we all take for granted was effectively invented at sea. Nicolas Minorsky&#x27;s 1922 paper formalising three-term control came from analysing how helmsmen steered the USS New Mexico, observing that good helmsmen anticipated the ship&#x27;s swing (derivative action) and corrected for persistent weather helm (integral action) rather than just responding to current heading error. The equation on your HMI tuning screen is, quite literally, a mathematical description of a sailor&#x27;s intuition.</p></div>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Tech Spotlight -->
   <section class="s-blue">
     <div class="sh"><span class="sh-icon">&#128300;</span><h2>Tech Spotlight</h2></div>
-    <div class="sb ai-text"><p class="ai-p">OPC UA FX (Field eXchange) is quietly becoming one of the more important developments for controls engineers. Announced by the OPC Foundation and now appearing in products from Siemens, Beckhoff, Phoenix Contact, and others, OPC UA FX extends OPC UA down to the field level — controller-to-controller and eventually controller-to-device communication — using the same information model as higher-level OPC UA. <span id="rm128124" style="display:none">Combined with Time-Sensitive Networking (TSN) on standard Ethernet, it promises deterministic field communication without the proprietary fieldbus stack. The practical implication is that, in theory, you could replace PROFINET IRT, EtherCAT, or EtherNet/IP with a single vendor-neutral stack that also carries your SCADA and MES traffic. In practice, adoption is early: TSN-capable switches are expensive, PLC runtimes supporting OPC UA FX are only just appearing in shipping products, and nobody wants to be the first integrator debugging a mixed-vendor TSN network at 3am. Expect pilots in automotive and semiconductor first, then slow migration elsewhere over the next five to ten years. For now, the main thing to do is specify TSN-capable managed switches on new projects so you are not re-cabling later.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm128124',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">OPC UA FX (Field eXchange) is quietly moving from spec to silicon. Announced as a joint effort between the OPC Foundation and major controller vendors, FX extends OPC UA down to controller-to-controller and controller-to-device communication over TSN (Time-Sensitive Networking), aiming to replace the patchwork of EtherNet/IP, PROFINET, and Modbus TCP at the field level with a single, vendor-neutral, deterministic, and securely authenticated protocol. <span id="rm406186" style="display:none">For controls engineers, the practical promise is substantial: standardised information models for motion, safety, and energy; built-in certificate-based authentication at the wire level; and bounded latency without proprietary switches. The immediate challenge is that TSN requires end-to-end support — switches, NICs, controllers, and drives all need compatible IEEE 802.1 profiles, and configuration tooling is still maturing. Expect pilot deployments in automotive and semiconductor fabs before FX shows up in water or oil and gas. The nearer-term implication is simpler: even if you never deploy FX, the OPC UA PubSub and security model it relies on is the same one being pushed into your next-gen PLCs today. Learning OPC UA certificate management and the GDS (Global Discovery Server) is time well spent.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm406186',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
       <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Standards Watch -->
   <section class="s-amber">
     <div class="sh"><span class="sh-icon">&#128203;</span><h2>Standards Watch</h2></div>
-    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) and 62443-4-2 (technical security requirements for components) continue to drive procurement language across Europe, and we are seeing more end users explicitly require 62443-4-2 SL-2 or SL-3 certification for new PLCs and RTUs. The S7-1500 vulnerabilities disclosed today are a useful stress test: the HTTP request smuggling flaws touch directly on the &#x27;CR 3.1 communication integrity&#x27; requirement, and the CSRF issues map to &#x27;CR 1.7 strength of password-based authentication&#x27; and session management requirements. <span id="rm713528" style="display:none">If your organisation is building a 62443-aligned asset management program, these advisories are a good opportunity to validate that your vulnerability triage process ties CVEs back to specific component requirements. Separately, NIST is continuing to iterate on the SP 800-82 Rev. 3 guidance for OT security, and the EU NIS2 directive enforcement is now biting for operators of essential services — several European utilities have received formal notices this quarter. If you are a supplier into those sectors, expect customers to start asking for SBOMs (which is why today&#x27;s Siemens debsbom advisory matters beyond its immediate CVE impact) and CSAF-formatted vulnerability disclosures rather than PDF bulletins.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm713528',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">IEC 62443-2-1:2024, the revised requirements for an IACS cybersecurity management system, continues to be rolled into procurement specifications across Europe as NIS2 enforcement bites. Unlike the 2010 edition, the 2024 version aligns the CSMS structure much more closely with ISO 27001&#x27;s Annex A controls, and explicitly ties zone and conduit definitions back to a risk assessment traceable to 62443-3-2. <span id="rm513277" style="display:none">If you are updating your OT security program this quarter, mapping existing controls to the new 2-1 clause structure is the most useful exercise. On the US side, NIST is finalising updates to SP 800-82 Rev. 3&#x27;s companion guidance on cloud-connected OT, reflecting exactly the kind of failure mode Microsoft disclosed this week. The draft emphasises that cloud dependencies in historians, remote access, and asset management must be treated as conduits with explicit availability requirements — not as invisible infrastructure. ISA/IEC 62443-4-2 (component requirements) also remains the most practical standard for evaluating the devices appearing in today&#x27;s advisories. A Tycon relay controller or Lantronix device server that cannot meet CR 1.1 (human user identification) or CR 1.2 (software process identification) simply should not be deployed in a safety-adjacent zone, regardless of what the datasheet claims.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm513277',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.isa.org" target="_blank" rel="noopener">ISA &#8599;</a>
       <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC &#8599;</a>
@@ -405,7 +405,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Incident of the Week -->
   <section class="s-red">
     <div class="sh"><span class="dot dr pulse"></span><h2>Incident of the Week</h2></div>
-    <div class="sb ai-text"><p class="ai-p">A useful case to revisit this week is the 2023 attack on Aliquippa, Pennsylvania&#x27;s Municipal Water Authority, where an Iran-linked group calling itself Cyber Av3ngers compromised a Unitronics Vision-series PLC controlling a booster pump station. The attackers did not use a sophisticated zero-day; they simply scanned the internet for Unitronics PLCs exposed on TCP 20256 with the factory default password of 1111, logged in, and defaced the HMI with an anti-Israel message. <span id="rm273865" style="display:none">Operators noticed only because the HMI screen had changed — the pump had failed over to manual control, but the defacement was the giveaway. Three lessons remain relevant today. First, internet-exposed PLCs are still trivially discoverable via Shodan and Censys, and default credentials are still endemic — audit your external attack surface quarterly, not annually. Second, out-of-band monitoring matters: the Aliquippa operators had no SIEM alert on the PLC, only visual confirmation. Even a basic syslog feed from the PLC or a network IDS rule on port 20256 would have caught the login. Third, the attack was opportunistic, not targeted — the attackers did not care about Aliquippa specifically, they cared about hitting any Israeli-made device. Assume your plant is interesting to someone, somewhere, for reasons unrelated to what you make.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm273865',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">This week&#x27;s spotlight is the Microsoft Azure Storage outage disclosed on 17 December. Microsoft confirmed that an internal security scan — the kind defenders run constantly — triggered a latent bug in the Host Agent on storage servers, cascading into a multi-region outage. <span id="rm44632" style="display:none">While not an OT incident per se, several industrial SaaS platforms (asset performance management, cloud historians, remote connectivity brokers) were degraded during the window. What happened: a routine scan sent a malformed or unexpected request pattern that exercised a code path the Host Agent had never seen in production. The agent crashed, storage nodes went offline, and dependent services failed over faster than capacity could absorb. The root cause was a dormant bug, not a vulnerability being exploited — but the trigger was a defensive tool. Three lessons for controls engineers. First, availability risk from cloud dependencies is real and not hypothetical; map every plant system that silently depends on a cloud service and know your manual fallback. Second, defensive tooling itself is a change — security scans against OT or OT-adjacent systems need the same change-control discipline as a firmware upgrade. Third, blast radius matters: a single shared-service failure at a cloud provider can take out historians, remote support, and MES integration simultaneously, which is a scenario most plant DR plans do not rehearse.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm44632',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
     </div>
@@ -415,7 +415,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-green">
       <div class="sh"><span class="dot dg"></span><h2>ICS / OT News Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA published a large batch of Siemens advisories today that land squarely on plant floors. The most consequential are two sets of flaws in the SIMATIC S7-1500 integrated web server — HTTP request smuggling vulnerabilities that can desynchronize requests when the PLC sits behind an HTTP proxy, plus session persistence and cross-site request forgery issues that can be abused to write PLC variables via a logged-in engineer&#x27;s browser. <span id="rm543159" style="display:none">Separately, two further S7-1500 CPU vulnerabilities in the PUT/GET and BRCV SFB communication paths allow unauthenticated remote attackers to leak memory or crash the CPU. Siemens has firmware updates available and these should be prioritised, especially where the web server is enabled or PUT/GET is used for legacy HMI/SCADA integration. Other Siemens advisories cover Tecnomatix Plant Simulation (SPP file parsing leading to RCE if an engineer opens a malicious model), the debsbom tool (checksum verification weakness that could let tampered source packages slip through SBOM pipelines), and yet another round of WIBU CodeMeter Runtime vulnerabilities that ripple across multiple Siemens engineering products. CodeMeter is embedded in many vendors&#x27; licensing stacks, so controls engineers should check engineering workstations and HMI servers from Siemens, Rockwell, and others. On the IT-adjacent side, Cisco ASA/FTD firewalls are under active exploitation via CVE-2026-131524 (remote root code execution), and FortiWeb CVE-2026-142383 is being used to plant rogue admin accounts and exfiltrate TLS keys — both directly relevant to anyone whose IT/OT boundary relies on these appliances. Microsoft disclosed in-the-wild exploitation of an HTTP.sys memory disclosure flaw dubbed IIS2Bleed, and reports indicate the US DOJ was breached through a related NemesIIS vulnerability. Any OT-facing historian, MES, or reporting server running IIS should be patched immediately. Finally, SANS ISC is running a timely reminder piece about holiday staffing and incident response coverage. With Christmas Eve a week away, now is the time to confirm on-call rotations, escalation paths, and who has authority to isolate a plant network at 2am on a public holiday.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm543159',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">CISA published a heavy slate of ICS advisories today targeting edge and network-adjacent devices that frequently show up on OT networks. Tycon Systems TPDIN-SC48-20 power/relay controllers have multiple flaws allowing unauthorised relay operation, credential disclosure, DoS, and arbitrary code execution — a direct hit on anyone using these for remote power management of field cabinets. <span id="rm212558" style="display:none">LPD-MAX LPD-503 (CVSS 9.8) exposes Modbus and network configuration to unauthenticated attackers, meaning an adversary on the same network can rewrite Modbus parameters affecting whatever process the device front-ends. Lantronix EDS5000 serial-to-Ethernet device servers — ubiquitous in legacy OT — have a root-level arbitrary file write flaw. Several consumer/SMB-grade routers (Tenda HG15, Netis MW5360, Tozed Kangwei ZLT X300 5G CPE) also received 9.8–10.0 advisories; these routinely appear in remote pump stations, telemetry sites, and contractor-installed cellular links. On the IT side with OT blast radius: Microsoft disclosed that an internal security scan triggered a dormant Host Agent bug and knocked Azure Storage offline across multiple regions — a reminder that cloud-dependent SCADA historians, remote HMI gateways, and asset-management SaaS can fail for reasons entirely outside your control. SonicWall patched an SMA 1000 authentication bypass under suspected attack, and Barracuda warned of a third ESG vulnerability exploited since November (CVE-2026-151754) giving root on the appliance. Ping Identity&#x27;s PingAM is also under active exploitation. All three are common perimeter products at the IT/OT boundary. For plant floor engineers, the practical takeaway is to inventory any Tycon, Lantronix, or consumer-grade routers in substations, skids, and remote sites, and to verify that SMA 1000 and Barracuda ESG appliances guarding your DMZ have been patched. If your historian or remote-access broker lives in Azure, confirm your failover plan does not assume the cloud is always available.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm212558',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
         <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -431,21 +431,47 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
         <span class="sh-icon">&#128240;</span>
         <h2>Today&#39;s Feed &mdash; 18 articles</h2>
       </div>
-      <div class="news-list"><details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Tue, 15 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18" target="_blank" rel="noopener">Siemens debsbom</a></span></div></summary><div class="detail-body"><p>View CSAF
+      <div class="news-list"><details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Thu, 17 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09" target="_blank" rel="noopener">Tycon Systems TPDIN-SC48-20</a></span></div></summary><div class="detail-body"><p>View CSAF
 Summary
-debsbom contains an improper checksum verification vulnerability in its download functionality that could allow an attacker to introduce modified source files without detection. Successful exploitation could compromise the integrity of downloaded source packages. Siemens has released a new version for</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-18" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
-<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Tue, 15 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17" target="_blank" rel="noopener">Siemens WIBU CodeMeter Runtime</a></span></div></summary><div class="detail-body"><p>View CSAF
+Successful exploitation of these vulnerabilities could allow an attacker to operate relays and port power without authorization, disclose stored credentials, cause a denial-of-service condition, and execute arbitrary code.
+The following versions of Tycon Systems TPDIN-SC48-20 are affected:
+
+TPDIN-SC48</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-09" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
+<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Thu, 17 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08" target="_blank" rel="noopener">Tozed Kangwei ZLT X300 5G CPE Router</a></span></div></summary><div class="detail-body"><p>View CSAF
 Summary
-WIBU Systems published information about multiple vulnerabilities and associated fix releases of CodeMeter Runtime, a product provided by WIBU Systems and used in several Siemens industrial products. Siemens has released new versions for several of the affected products and recommends updating to the </p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
-<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Tue, 15 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16" target="_blank" rel="noopener">Siemens Tecnomatix Plant Simulation</a></span></div></summary><div class="detail-body"><p>View CSAF
+Successful exploitation of this vulnerability could allow an attacker to inject arbitrary commands, which would result in code execution.
+The following versions of Tozed Kangwei ZLT X300 5G CPE Router are affected:
+
+ZLT X300 / X300A 5G CPE Router &amp;lt;=V7.0.0.0 (CVE-2026-147761)
+
+
+
+
+
+CVSS
+Vendor
+Equipm</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-08" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
+<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Thu, 17 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07" target="_blank" rel="noopener">Tenda Technology Co. HG15</a></span></div></summary><div class="detail-body"><p>View CSAF
 Summary
-Siemens Tecnomatix Plant Simulation contains two file parsing vulnerabilities that could be triggered when the application reads files in the SPP format. If a user is tricked into opening a malicious file, this could cause the application to crash or lead to arbitrary code execution. Siemens has relea</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-16" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
-<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Tue, 15 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15" target="_blank" rel="noopener">Siemens SIMATIC S7-1500</a></span></div></summary><div class="detail-body"><p>View CSAF
+Successful exploitation of these vulnerabilities could allow an attacker to gain full administrative access to the device, alter firewall rules, and expose a root-owned telnet service.
+The following versions of Tenda Technology Co. HG15 are affected:
+
+Tenda HG15 AX1500 Wi-Fi VoIP XPON ONT &amp;lt;=4.0.0-2</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
+<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Thu, 17 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06" target="_blank" rel="noopener">Netis Systems MW5360</a></span></div></summary><div class="detail-body"><p>View CSAF
 Summary
-SIMATIC S7-1500 devices contain two vulnerabilities in PUT/GET and BRCV SFB that could allow an unauthenticated remote attacker to disclose unintended memory contents or cause a denial-of-service condition, potentially compromising the confidentiality and availability of affected devices. Siemens has </p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-15" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
-<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Tue, 15 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14" target="_blank" rel="noopener">Siemens SIMATIC S7 PLCs Web Server</a></span></div></summary><div class="detail-body"><p>View CSAF
+Successful exploitation of this vulnerability could allow an attacker to take full control of the device, execute arbitrary commands, or disrupt network connectivity for connected systems.
+The following versions of Netis Systems MW5360 are affected:
+
+MW5360 Router &amp;lt;=V1.0.1.7563 (CVE-2026-144285)
+
+
+</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-06" target="_blank" rel="noopener">Read more &#8594;</a></div></details>
+<details><summary class="sum-critical"><span class="dot dr pulse" style="flex-shrink:0;margin-top:3px"></span><div style="flex:1;min-width:0"><div class="sum-meta"><span class="sum-badge">CISA ICS Advisories</span><span style="font-size:.65rem;color:var(--muted)">Thu, 17 Dec 26 1</span></div><span class="sum-title"><a href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05" target="_blank" rel="noopener">Lantronix Inc. EDS5000</a></span></div></summary><div class="detail-body"><p>View CSAF
 Summary
-SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in the integrated web server that could allow an unauthenticated remote attacker to cause HTTP request desynchronization when the affected devices are deployed behind an intermediate HTTP proxy. This could potentially compromis</p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-14" target="_blank" rel="noopener">Read more &#8594;</a></div></details></div>
+Successful exploitation of this vulnerability could allow an unauthenticated attacker to make the root-privileged service create or overwrite a predictable file with attacker supplied content.
+The following versions of Lantronix Inc. EDS5000 are affected:
+
+EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-05" target="_blank" rel="noopener">Read more &#8594;</a></div></details></div>
     </section>
   </div>
 
@@ -453,7 +479,7 @@ SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in th
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="dot da"></span><h2>CISA Vulnerability Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA added an unusually large batch of 20 vulnerabilities to the KEV catalog on 16 December, spanning Apple kernel bugs, Chromium, SAP NetWeaver, Next.js, Veeam Service Provider Console, F5 BIG-IP, Apache HTTP Server and Tomcat, and Fortinet FortiWeb. For OT teams, the standouts are F5 BIG-IP CVE-2026-41225 (privileged iControl REST abuse — commonly fronting DMZ services), Veeam SPC CVE-2026-58072/58073 (path traversal and auth bypass in a product frequently used to back up OT historians and engineering workstations), SAP NetWeaver CVE-2026-120017 (signature verification bypass with authentication impersonation, directly relevant to SAP-connected MES), and Fortinet FortiWeb CVE-2026-142383 which is the vulnerability driving the ongoing admin-account-planting campaign. <span id="rm413673" style="display:none">Apache HTTP Server CVE-2024-38474 (mod_rewrite) and Tomcat CVE-2023-45648 (request smuggling) are worth checking against SCADA web portals and vendor-supplied reporting servers that often ship with embedded Apache. Several Liferay and Grafana entries also matter if you use Grafana dashboards against process historians. Practically, prioritise anything internet-exposed or spanning the IT/OT boundary first, then engineering workstations, then internal servers. The volume of today&#x27;s entries suggests CISA is clearing a backlog — expect vendor patch notes and IDS rules to catch up over the coming week.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm413673',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">KEV additions in the past 48 hours lean heavily toward IT infrastructure with OT implications. Barracuda ESG (CVE-2026-151754), Drupal JSON:API (CVE-2026-154269), and Ping Identity PingAM (CVE-2026-133146) were all added on 17 December — each is unauthenticated and each commonly sits at enterprise boundaries that OT environments trust for identity, email filtering, or vendor portals. <span id="rm210843" style="display:none">Earlier in the week CISA added SAP NetWeaver AS ABAP (CVE-2026-120017, signature verification bypass allowing privileged user impersonation) and F5 BIG-IP iControl REST (CVE-2026-41225) — both frequently found in front of MES, ERP integrations, and enterprise-to-plant data flows. Also notable: Veeam Service Provider Console received two KEVs (path traversal and auth bypass). Veeam is the backup backbone in many plants, and a compromised backup console is a direct path to ransomware-grade damage to engineering workstations and historians. Apache HTTP Server mod_rewrite (CVE-2024-38474) was added — worth checking any legacy HMI web portals or vendor-supplied web interfaces sitting on Apache. Practically: prioritise patching the perimeter identity/edge stack first (PingAM, Barracuda ESG, SonicWall SMA, F5), then Veeam, then SAP. For OT, the real exposure is lateral: these are the systems attackers pivot through to reach Level 3 and below.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm210843',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
       </div>
@@ -465,7 +491,7 @@ SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in th
     <section class="s-red">
       <div class="sh">
         <span class="dot dr pulse"></span>
-        <h2>CISA KEV &mdash; 68 entries &middot; last 30 days</h2>
+        <h2>CISA KEV &mdash; 67 entries &middot; last 30 days</h2>
       </div>
       <div class="sb" style="overflow-x:auto">
         <table>
@@ -475,9 +501,9 @@ SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in th
               <th>Vendor</th><th>Product</th><th>Vulnerability</th>
             </tr>
           </thead>
-          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2022-32793</span></td><td>2026-12-16</td><td>Apple</td><td>Multiple Products</td><td>Apple Multiple Products Out-of-Bounds Write Vulnerability</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2022-26771</span></td><td>2026-12-16</td><td>Apple</td><td>Multiple Products</td><td>Apple Multiple Products Out-of-Bounds Write Vulnerability</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2024-3157</span></td><td>2026-12-16</td><td>Google</td><td>Chromium</td><td>Google Chromium Out-of-Bounds Write Vulnerability</td></tr></tbody>
+          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-151754</span></td><td>2026-12-17</td><td>Barracuda Networks</td><td>Email Security Gateway (ESG)</td><td>Barracuda Email Security Gateway OS Command Injection Vulnerability</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-154269</span></td><td>2026-12-17</td><td>Drupal</td><td>Core</td><td>Drupal Core Missing Authorization Vulnerability</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-133146</span></td><td>2026-12-17</td><td>Ping Identity</td><td>PingAM</td><td>Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerabilit</td></tr></tbody>
         </table>
       </div>
       <div class="sec-foot">
@@ -489,45 +515,46 @@ SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in th
 </main>
 
 <footer>
-  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-17 14:00 UTC
+  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-18 13:41 UTC
   &nbsp;&bull;&nbsp; Summaries by Anthropic Claude
 </footer>
 
 <script>var ACRONYM_DEFS={
+  "ABAP":"SAP programming language for business application development.",
   "AI":"Artificial Intelligence \u2014 machine reasoning systems used for process optimisation and diagnostics.",
-  "ASA":"Cisco adaptive security appliance firewall platform",
+  "API":"Interface enabling software applications to communicate with each other.",
+  "AS":"Automation system or application server in industrial contexts.",
   "CISA":"US Cybersecurity and Infrastructure Security Agency responsible for critical infrastructure security.",
-  "CPU":"Central processing unit; main processor executing control logic",
-  "CSAF":"Cybersecurity advisory framework for vulnerability information sharing",
-  "CSRF":"Cross-site request forgery; unauthorized action from trusted user",
+  "CPE":"Customer premises equipment located at end-user facility.",
+  "CR":"Change request or control room in industrial operations.",
+  "CSMS":"Cybersecurity management system for protecting critical infrastructure.",
   "CVE":"Common Vulnerabilities and Exposures \u2014 a standardised identifier for disclosed security vulnerabilities.",
   "CVSS":"Common Vulnerability Scoring System \u2014 a 0\u201310 score representing software vulnerability severity.",
   "DCS":"Distributed Control System \u2014 control architecture distributing processing across multiple plant-floor controllers.",
-  "DMZ":"Demilitarized zone; network segment between internal and external",
+  "DMZ":"Demilitarized zone isolating networks for security purposes.",
+  "DR":"Disaster recovery plan or data recovery process.",
   "ERP":"Enterprise Resource Planning \u2014 business software managing procurement, finance, and production scheduling.",
   "EtherNet/IP":"Ethernet Industrial Protocol \u2014 industrial network standard using standard Ethernet with the Common Industrial Protocol.",
-  "F5":"F5 Networks load balancing and application delivery platform",
   "FEED":"Front-End Engineering and Design \u2014 the project phase defining scope and cost before detailed design.",
-  "FTD":"Firepower threat defense; next-generation firewall security appliance",
-  "GET":"HTTP method requesting data from server without modification",
   "HART":"Highway Addressable Remote Transducer \u2014 digital communication protocol overlaid on 4-20mA field instrument loops.",
   "historian":"Software (e.g. OSIsoft PI, Aveva) that collects, stores, and retrieves time-series process data.",
   "HMI":"Human-Machine Interface \u2014 the screen or software operators use to interact with a control system.",
+  "IACS":"Industrial automation and control systems.",
   "ICS":"Industrial Control System \u2014 umbrella term for SCADA, DCS, PLCs, and related control technologies.",
-  "IDS":"Intrusion detection system; monitors network traffic for attacks",
   "IEC":"International Electrotechnical Commission \u2014 global standards body for electrical and electronic technologies.",
   "IEC 62443":"International standard series for securing industrial automation and control systems.",
   "IED":"Intelligent Electronic Device \u2014 a microprocessor-based relay or controller used in power systems.",
-  "IIS":"Internet information services; Microsoft web server platform",
+  "IEEE":"Institute of Electrical and Electronics Engineers standards organization.",
   "ISA":"International Society of Automation \u2014 professional body publishing industrial automation standards.",
   "ISA-95":"Standard for integrating enterprise ERP systems with manufacturing and control systems.",
+  "ISO":"International Organization for Standardization developing technical standards.",
   "IT":"Information Technology \u2014 computer systems and networks used to process and store business data.",
   "KEV":"Known Exploited Vulnerabilities \u2014 CISA's catalog of CVEs confirmed actively exploited in the wild.",
   "MES":"Manufacturing Execution System \u2014 software tracking and managing plant-floor production in real time.",
   "ML":"Machine Learning \u2014 data-driven algorithms that improve with experience, used for soft sensors and fault detection.",
   "Modbus":"Serial communication protocol (1979) widely used for PLC communication over RS-485 and TCP/IP.",
   "MPC":"Model Predictive Control \u2014 advanced strategy optimising multiple variables simultaneously against process constraints.",
-  "NIS2":"Network and information security directive; EU cybersecurity regulation",
+  "NIS2":"EU Directive enhancing cybersecurity requirements for critical entities.",
   "NIST":"National Institute of Standards and Technology \u2014 US agency publishing widely-adopted cybersecurity frameworks.",
   "OPC":"OLE for Process Control \u2014 standards for data exchange between Windows software and industrial hardware.",
   "OPC-UA":"OPC Unified Architecture \u2014 a platform-independent industrial data-exchange standard.",
@@ -536,21 +563,15 @@ SIMATIC S7-1500 devices contain two HTTP request smuggling vulnerabilities in th
   "PLC":"Programmable Logic Controller \u2014 a ruggedised industrial computer that automates electromechanical processes.",
   "Profibus":"Process Field Bus \u2014 fieldbus standard for serial communication in control systems.",
   "Profinet":"Process Field Network \u2014 industrial Ethernet standard for real-time automation communication.",
-  "PUT":"HTTP method uploading or replacing resource on server",
-  "RCE":"Remote code execution; attacker runs arbitrary code remotely",
-  "REST":"Representational state transfer; web service architecture pattern",
+  "REST":"Architectural style for designing networked application interfaces.",
+  "RS":"Remote services or reference standard in communications.",
   "RTU":"Remote Terminal Unit \u2014 connects physical field equipment to a SCADA system.",
-  "S7":"Siemens S7 programmable logic controller communication protocol",
-  "SANS":"SANS institute; cybersecurity training and research organization",
-  "SAP":"System applications and products; enterprise resource planning software",
-  "SBOM":"Software bill of materials; inventory of software components",
+  "SAP":"Enterprise resource planning software system.",
   "SCADA":"Supervisory Control and Data Acquisition \u2014 software for centrally monitoring and controlling industrial processes.",
-  "SIEM":"Security information and event management; centralized log analysis",
-  "SPC":"Statistical process control; monitoring process variation over time",
-  "TLS":"Transport layer security; encryption protocol for network communications",
+  "SMB":"Small to medium-sized business or server message block protocol.",
+  "SP":"Service pack or setpoint in control systems.",
   "TSN":"Time-Sensitive Networking \u2014 IEEE 802.1 Ethernet extensions for deterministic low-latency communication.",
-  "USS":"Unified secure state; Siemens industrial automation security framework",
-  "WIBU":"WIBU-Systems; software licensing and cybersecurity protection company",
+  "UA":"Unified Architecture standard for industrial automation.",
   "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments."
 };
 (function(){
