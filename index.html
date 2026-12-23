@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Controls Engineering Daily &#8212; 2026-12-22 14:50 UTC</title>
+  <title>Controls Engineering Daily &#8212; 2026-12-23 14:41 UTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap" rel="stylesheet">
   <style>:root{
@@ -285,7 +285,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
 
 <div class="heat-strip amber">
   <span class="heat-label">&#9888; AMBER</span>
-  <span>Heavy KEV additions (SAP, Mitel, Barracuda, Veeam) and multiple critical edge-device ICS advisories warrant elevated vigilance.</span>
+  <span>Heavy ICS advisory load on edge/network gear plus actively exploited ServiceNow and Mitel flaws threaten OT-adjacent systems.</span>
 </div>
 
 <header>
@@ -296,7 +296,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   </div>
   <div class="hero-right">
     <button class="theme-btn" id="themeBtn">&#9728; Light</button>
-    <span class="ts">Built 2026-12-22 14:50 UTC<br>Anthropic Claude</span>
+    <span class="ts">Built 2026-12-23 14:41 UTC<br>Anthropic Claude</span>
   </div>
 </header>
 
@@ -336,9 +336,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="briefing-head">
       <span>&#9728;</span>
       <span class="briefing-label">Morning Briefing</span>
-      <span class="briefing-date">2026-12-22 14:50 UTC</span>
+      <span class="briefing-date">2026-12-23 14:41 UTC</span>
     </div>
-    <div class="briefing-body"><p>The headline today is a critical unauthenticated Modbus/network configuration flaw in the LPD-MAX LPD-503 (CVE-2026-123793, CVSS 9.8) alongside a root-level file-write bug in the Lantronix EDS5000 device server – both commonly sit at the edge of OT networks terminating serial links. If you have either in your estate, inventory them today and plan patching or isolation this week. Separately, CISA added ten Mitel MiCollab CVEs to KEV; if MiCollab bridges your corporate and plant floors for operator paging, segment and patch it now. Finally, if you operate in Belgium, check whether any field devices hardcode 1.1.1.1 for DNS – you have roughly two weeks before resolution breaks.</p></div>
+    <div class="briefing-body"><p>Today&#x27;s priority is patching ServiceNow AI Platform — CVE-2026-138442 is being exploited as an unauthenticated zero-day RCE and ServiceNow typically has deep hooks into OT change management and CMDB data. Alongside that, work through the Mitel MiCollab KEV cluster if your site uses it for on-call paging, and inventory any Lantronix EDS, Tozed, Tenda or Netis gear in cabinets for the new critical CISA advisories. If you&#x27;re in Belgium or your field devices use 1.1.1.1 as a hard-coded DNS resolver, change it before 9 January to avoid New Year callouts.</p></div>
   </div>
 </div>
 
@@ -367,7 +367,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Knowledge Bite -->
   <section class="s-green">
     <div class="sh"><span class="sh-icon">&#128161;</span><h2>Today&#39;s Knowledge Bite</h2></div>
-    <div class="sb"><div class="fact-box"><p>The humble 4-20 mA current loop has endured since the 1950s partly because of a clever failure mode: 0 mA is physically impossible on a live loop, so a broken wire is instantly distinguishable from a legitimate zero reading. That single design choice has probably prevented more process incidents than any smart diagnostic ever invented.</p></div></div>
+    <div class="sb"><div class="fact-box"><p>The Lantronix EDS-series device servers in today&#x27;s advisory trace their lineage back to the original Lantronix MSS100, one of the first commercial serial-to-Ethernet bridges from the mid-1990s. That single product category is responsible for quietly putting millions of RS-232 and RS-485 PLCs, drives and meters onto IP networks — often with no authentication at all on the raw TCP socket, because the devices behind them never expected to be reachable beyond a 15-metre cable run.</p></div></div>
   </section>
 
   <!-- Engineering Curiosity -->
@@ -376,7 +376,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="sb">
       <div class="curiosity-box">
         <div class="curiosity-icon">&#9883;</div>
-        <div class="curiosity-body ai-text"><p>The PID controller predates electronics entirely. Nicolas Minorsky formalised the three-term control law in 1922 while analysing the automatic steering of the USS New Mexico, observing how a skilled helmsman anticipated the ship&#x27;s yaw rate (derivative) and compensated for steady crosswinds (integral) in addition to correcting the current heading error (proportional). Every tuning session you&#x27;ve ever done on a temperature loop traces its lineage back to a naval architect watching sailors steer a battleship.</p></div>
+        <div class="curiosity-body ai-text"><p>The PID controller predates electronics entirely: Elmer Sperry&#x27;s gyroscopic ship autopilot of 1911 and Nicolas Minorsky&#x27;s 1922 analysis of USS New Mexico&#x27;s steering already contained the full proportional-integral-derivative structure, implemented mechanically with gears, springs and dashpots. Minorsky derived the tuning by watching how a helmsman actually steered — anticipating the ship&#x27;s swing, not just reacting to it — which is why the &#x27;derivative&#x27; term is sometimes called the &#x27;rate&#x27; term in marine literature. The algorithm you program into a Siemens or Rockwell loop today is, in essence, a 115-year-old model of an experienced sailor&#x27;s intuition.</p></div>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Tech Spotlight -->
   <section class="s-blue">
     <div class="sh"><span class="sh-icon">&#128300;</span><h2>Tech Spotlight</h2></div>
-    <div class="sb ai-text"><p class="ai-p">OPC UA FX (Field eXchange) is quietly moving from spec to silicon. Announced jointly by the OPC Foundation and major automation vendors, FX extends OPC UA down to controller-to-controller and controller-to-field-device communication, something historically dominated by PROFINET, EtherNet/IP, and EtherCAT. <span id="rm124427" style="display:none">Combined with Time-Sensitive Networking (TSN), it promises deterministic, vendor-neutral communication from sensor to cloud over a single Ethernet fabric. For plant engineers the practical implication is that a Siemens PLC could, in principle, exchange cyclic I/O data directly with a Rockwell drive or a Beckhoff motion controller without gateways or protocol converters. Early implementations are shipping from Siemens, B&amp;R, Phoenix Contact, and others, with interoperability demos at SPS and Hannover Messe looking genuinely promising. The adoption challenges are real, however. TSN switches remain expensive, engineering tools still assume single-vendor networks, and nobody wants to be first to run production on a multi-vendor deterministic stack. Expect the next three to five years to look like the early days of PROFINET – lots of pilot cells, slow migration in brownfield, and greenfield projects cautiously specifying OPC UA FX for new lines where the vendor lock-in cost exceeds the integration risk.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm124427',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">OPC UA FX (Field eXchange) is the extension of OPC UA designed to standardise controller-to-controller and controller-to-device communication at the field level, and it&#x27;s finally moving from spec to silicon in 2026. Unlike classic OPC UA, which was conceived for north-south traffic between PLCs and SCADA, FX adds peer-to-peer publish/subscribe semantics over UDP multicast and, when combined with Time-Sensitive Networking (TSN), aims to deliver deterministic cycle times suitable for motion and safety-adjacent applications. <span id="rm641136" style="display:none">The practical appeal for controls engineers is vendor-neutral interoperability: a Beckhoff PLC exchanging tagged, typed data with a Siemens drive and a Rockwell safety controller over the same cable, without gateway blocks or protocol converters. The appeal for IT is that it&#x27;s still OPC UA underneath, with the same certificates, user tokens and audit model. Adoption challenges remain significant. TSN requires end-to-end switch support with synchronised clocks (IEEE 802.1AS), and most brownfield plants have a mix of unmanaged and managed switches that cannot participate. Engineering tools for configuring FX connections are still immature, and few integrators have hands-on experience debugging a mis-scheduled TSN stream. Expect pilots in automotive and semiconductor fabs through 2027 before broader process-industry uptake.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm641136',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
       <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Standards Watch -->
   <section class="s-amber">
     <div class="sh"><span class="sh-icon">&#128203;</span><h2>Standards Watch</h2></div>
-    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) continues to gain traction as the de-facto starting point for new OT projects, with more EPCs now requiring zone-and-conduit diagrams as a deliverable rather than an afterthought. If you&#x27;re specifying a new skid or line in 2027, expect procurement to ask for the vendor&#x27;s 62443-4-1 (secure development lifecycle) and 62443-4-2 (component security) certifications – and expect some vendors to still fumble the answer. <span id="rm27519" style="display:none">On the US side, NIST SP 800-82 Rev 3 remains the reference text for OT security program design, and CISA&#x27;s Cross-Sector Cybersecurity Performance Goals (CPGs) continue to be used by insurers and regulators as a baseline. The EU&#x27;s NIS2 directive is now in active enforcement mode across member states, and the Cyber Resilience Act (CRA) will start biting manufacturers of &#x27;products with digital elements&#x27; from 2027 – meaning your PLC and HMI vendors are under new legal obligations around vulnerability handling and SBOM provision. Ask for SBOMs in your next RFQ; vendors who can&#x27;t provide them are telling you something.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm27519',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2 (security risk assessment for system design) and 62443-4-2 (component requirements) remain the practical anchors for procurement conversations, and today&#x27;s advisories make a useful case study. The LPD-503 and Tycon TPDIN devices almost certainly cannot meet 4-2&#x27;s component requirements for authentication (CR 1.1) or session integrity (CR 3.1) — which is exactly why 62443 tells you to compensate at the zone/conduit level through 3-3 system requirements rather than trusting the device. <span id="rm289310" style="display:none">On the NIST side, CSF 2.0&#x27;s Govern function continues to push asset owners toward documented supply-chain cybersecurity (GV.SC), and the December ServiceNow and Mitel KEV entries illustrate why: both are SaaS or hybrid platforms whose security posture you do not fully control but whose compromise reaches your OT change and communications workflows. If you have not yet mapped third-party software with OT adjacency into your SCRM register, year-end is a reasonable deadline. Worth watching: ISA/IEC are progressing work on 62443-2-2 (security program ratings), which aims to give asset owners a measurable scoring methodology for their IACS security programs — moving the standard from &quot;what should you do&quot; toward &quot;how well are you doing it.&quot;</span><a class="rm-toggle" href="#" onclick="rmToggle('rm289310',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.isa.org" target="_blank" rel="noopener">ISA &#8599;</a>
       <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC &#8599;</a>
@@ -405,7 +405,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Incident of the Week -->
   <section class="s-red">
     <div class="sh"><span class="dot dr pulse"></span><h2>Incident of the Week</h2></div>
-    <div class="sb ai-text"><p class="ai-p">A useful case to revisit this week is the 2023 Aliquippa, Pennsylvania water authority incident, where the Cyber Av3ngers group compromised a Unitronics Vision-series PLC controlling a booster station. The attackers didn&#x27;t exploit a zero-day – they simply found the PLC exposed to the internet on TCP/20256 with the factory default password &#x27;1111&#x27;, defaced the HMI, and forced operators to switch to manual control. <span id="rm200921" style="display:none">The root cause was depressingly familiar: an integrator left remote access enabled for commissioning convenience, the default credential was never changed, and the device sat on a public IP with no VPN or firewall in front of it. Shodan had been indexing these devices for years. The impact was limited only because operators noticed quickly and had manual fallbacks. Three lessons that still apply: first, treat any PLC with an embedded web server or cloud-connect feature as internet-exposed until proven otherwise – scan your own public IP ranges with Shodan or Censys queries for your installed base. Second, default credentials on commissioning should be treated as a hard FAT/SAT failure, not a punch-list item. Third, manual fallback procedures and operator training are the control of last resort; make sure your operators still know how to run the plant with the HMI dark.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm200921',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">A useful case to revisit this week is the 2023 Aliquippa, Pennsylvania water authority incident, where the pro-Iranian group CyberAv3ngers defaced a Unitronics Vision-series PLC controlling a booster station. Operators arrived to find the HMI showing an anti-Israel message and the station in a safe shutdown state, forcing manual operation of pumps for several days. <span id="rm976972" style="display:none">The attack vector was mundane: the PLC was internet-exposed on TCP 20256 with the factory default password &#x27;1111&#x27;. The technical mechanics matter. Unitronics PLCs expose a proprietary programming protocol that, when reachable, allows remote download of logic and HMI screens without further authentication beyond that single password. Multiple US water utilities running identical configurations were hit in the same campaign, and CISA later confirmed the attackers scanned Shodan-visible IPs rather than targeting Aliquippa specifically. Lessons for controls engineers: first, no small PLC programming port should ever be reachable from the public internet — put it behind a VPN or jump host, full stop. Second, factory default credentials on field controllers are an industry-wide hygiene failure, not just an end-user one; build credential rotation into commissioning checklists. Third, manual operation capability is a genuine resilience control — Aliquippa kept water flowing because operators could still open valves by hand. Design for that.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm976972',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
     </div>
@@ -415,7 +415,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-green">
       <div class="sh"><span class="dot dg"></span><h2>ICS / OT News Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA published a batch of ICS advisories affecting network- and perimeter-adjacent OT gear. Most notable for plant floor engineers is the LPD-MAX LPD-503 (CVSS 9.8) where an unauthenticated attacker can view and modify Modbus and network configuration – a direct path to process disruption. <span id="rm219940" style="display:none">The Lantronix EDS5000 device server flaw (CVE-2026-147700) allows unauthenticated file overwrite with root privileges, and Tycon Systems TPDIN-SC48-20 PoE/power controllers have multiple flaws that allow unauthorized relay operation and arbitrary code execution. Several SOHO-class routers (Tenda HG15, Netis MW5360 at CVSS 10, Tozed Kangwei 5G CPE) also appeared; while not strictly industrial, these are commonly found bridging remote pump stations, telemetry sites, and small OT cells. On the IT side, AdvancedMD&#x27;s healthcare platform outage after a cyberattack is a reminder of the operational impact of cloud dependencies – something increasingly relevant as more plants adopt SaaS historians and MES. Australia attributed its recent wave of attacks, including Woolworths&#x27; grocery disruption, to criminal rather than state actors, underscoring that financially motivated groups continue to cause real-world supply chain impact. SecurityWeek reports OpenAI&#x27;s GPT-6.2 Cyber can now reverse engineer compiled firmware to discover vulnerabilities and generate exploits and patches without source code. For controls engineers this changes the economics of attacking proprietary PLC and RTU firmware – vendors who&#x27;ve relied on obscurity should assume their binaries are now fair game for automated analysis, and asset owners should accelerate firmware update programs. SANS ISC flagged a Belgian regulatory decision forcing Cloudflare&#x27;s 1.1.1.1 resolver to stop answering Belgian IPs from 9 January 2027. Many IoT and OT devices hardcode 1.1.1.1 or 8.8.8.8 as fallback DNS; engineers with field devices in Belgium (or routing through Belgian ISPs) should audit configurations now to avoid name-resolution failures that could silently break telemetry, cloud connectors, or NTP lookups.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm219940',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">CISA published a dense batch of ICS advisories today focused squarely on the network edge — the layer where many plant floors meet the enterprise. Critical (CVSS 9.8–10) issues affect the Netis MW5360 router, Tenda HG15 ONT, LPD-MAX LPD-503 (which exposes Modbus configuration without authentication), the Tozed Kangwei ZLT X300 5G CPE, and the Lantronix EDS5000 serial-to-Ethernet device server. <span id="rm27982" style="display:none">The Tycon TPDIN-SC48-20 advisory is particularly relevant for anyone running PoE-powered field cabinets: attackers can operate relays, cut port power, dump credentials, or execute arbitrary code. Serial device servers and cellular routers like these are frequently installed by integrators and forgotten, often with default credentials and no patch regime — exactly the devices worth inventorying this week. On the IT side, CISA is urging urgent patching of a ServiceNow AI Platform sandbox escape (CVE-2026-138442) confirmed exploited as a zero-day. Many asset owners rely on ServiceNow for change management, work orders and CMDB feeds into OT; a compromise there is a credible pivot path and a data-leak risk for process documentation. Trellix HX appliance zero-days and a Barracuda ESG command injection round out a week where perimeter security kit is itself the target. A notable regional note from SANS ISC: Belgium is forcing Cloudflare&#x27;s 1.1.1.1 resolver to return invalid answers from 9 January 2027. OT sites that hard-coded 1.1.1.1 into field devices, cellular routers or remote-access gateways for name resolution may see intermittent failures — worth an audit of device configs now rather than during a January callout. Finally, an AI-assisted espionage campaign is targeting over 130 aerospace and defence organisations, including component suppliers. If you sit in that supply chain, expect more convincing spearphishing against engineering staff with access to CAD, PLC project files, and vendor portals.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm27982',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
         <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -479,7 +479,7 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="dot da"></span><h2>CISA Vulnerability Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA added an unusually large Mitel MiCollab cluster to the KEV catalog on 18 December – ten CVEs spanning OS command injection, hard-coded credentials, SQL injection, insecure defaults, and arbitrary file upload in the AWV and NPM components. While MiCollab is a unified comms product rather than ICS, many industrial sites run it adjacent to their OT networks for operator telephony and on-call paging; segment it away from Level 2/3 and patch to the latest Mitel security bulletin immediately. <span id="rm750167" style="display:none">Also notable: Barracuda ESG (CVE-2026-151754) unauthenticated OS command injection – a repeat of the 2023 ESG saga and a reminder that email security appliances remain a favoured pivot point. SAP NetWeaver ABAP (CVE-2026-120017) allows cryptographic signature bypass and impersonation of privileged users, which matters wherever SAP integrates with MES/historian layers. Veeam Service Provider Console path traversal (CVE-2026-58072) could enable RCE on backup infrastructure – protect your OT backup bubble accordingly. For remediation priorities: patch internet-exposed Mitel, Barracuda, SAP, and Veeam first; verify network segmentation between corporate comms and OT; and treat the newly-KEV&#x27;d 2022 Apple kernel bugs and 2024 Chromium sandbox escape as a nudge to update engineering workstations and HMI jump hosts that often lag on browser/OS updates.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm750167',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">The KEV catalogue added a large Mitel MiCollab cluster (eight CVEs) on 18 December covering OS command injection, hard-coded credentials, SQL injection, insecure defaults, and arbitrary file upload. MiCollab often sits alongside operations call-trees and site paging systems; if your facility uses it for after-hours on-call routing, prioritise the vendor&#x27;s December bundle and verify AWV is not exposed externally. <span id="rm621054" style="display:none">Two entries matter directly for OT-adjacent infrastructure: ServiceNow AI Platform (CVE-2026-138442), an unauthenticated unsafe-reflection RCE being exploited in the wild, and Barracuda ESG (CVE-2026-151754), an unauthenticated command injection on the mail gateway. Both are classic pivot points into engineering networks. SAP NetWeaver AS ABAP (CVE-2026-120017) is also now listed — relevant where SAP PM/PP integrates with MES or historians via RFC. For remediation triage: patch ServiceNow and Barracuda immediately, treat the Mitel stack as compromised until updated and credential-rotated, and confirm your SAP cryptographic signature verification settings. Older Apple and Chromium entries added 16 December are reminders that engineering workstations and mobile HMIs need their OS patch cadence checked before year-end change freezes make it harder.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm621054',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
       </div>
@@ -501,9 +501,9 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
               <th>Vendor</th><th>Product</th><th>Vulnerability</th>
             </tr>
           </thead>
-          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-152070</span></td><td>2026-12-18</td><td>Acronis</td><td>Acronis Backup</td><td>Acronis Backup Improper Authorization Vulnerability</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-152079</span></td><td>2026-12-18</td><td>Acronis</td><td>Acronis Backup</td><td>Acronis Backup OS Command Injection Vulnerability</td></tr>
-<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-146888</span></td><td>2026-12-18</td><td>Mitel</td><td>MiCollab</td><td>Mitel MiCollab OS Command Injection Vulnerability</td></tr></tbody>
+          <tbody><tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-138442</span></td><td>2026-12-22</td><td>ServiceNow</td><td>ServiceNow AI Platform</td><td>ServiceNow AI Platform Unsafe Reflection Vulnerability</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-145459</span></td><td>2026-12-22</td><td>Apple</td><td>iOS and iPadOS</td><td>Apple iOS and iPadOS SQL Injection Vulnerability</td></tr>
+<tr><td><span class="sev sev-high">HIGH</span></td><td><span class="cve">CVE-2026-152070</span></td><td>2026-12-18</td><td>Acronis</td><td>Acronis Backup</td><td>Acronis Backup Improper Authorization Vulnerability</td></tr></tbody>
         </table>
       </div>
       <div class="sec-foot">
@@ -515,29 +515,37 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
 </main>
 
 <footer>
-  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-22 14:50 UTC
+  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-23 14:41 UTC
   &nbsp;&bull;&nbsp; Summaries by Anthropic Claude
 </footer>
 
 <script>var ACRONYM_DEFS={
   "ABAP":"SAP programming language for developing business applications and reports.",
   "AI":"Artificial Intelligence \u2014 machine reasoning systems used for process optimisation and diagnostics.",
+  "AS":"Automation system; programmable controller or industrial control platform.",
+  "CAD":"Computer-aided design software for creating technical drawings and models.",
   "CISA":"US Cybersecurity and Infrastructure Security Agency responsible for critical infrastructure security.",
-  "CPE":"Common Platform Enumeration; standardized naming scheme for software and hardware.",
+  "CMDB":"Database storing configuration items and their relationships in IT systems.",
+  "CPE":"Customer premises equipment; devices installed at user location.",
+  "CR":"Change request; formal process for modifying systems or configurations.",
+  "CSF":"Critical success factor; essential element for achieving objectives.",
   "CVE":"Common Vulnerabilities and Exposures \u2014 a standardised identifier for disclosed security vulnerabilities.",
   "CVSS":"Common Vulnerability Scoring System \u2014 a 0\u201310 score representing software vulnerability severity.",
   "DCS":"Distributed Control System \u2014 control architecture distributing processing across multiple plant-floor controllers.",
+  "EDS":"Electronic data sheet describing device specifications and configuration parameters.",
   "ERP":"Enterprise Resource Planning \u2014 business software managing procurement, finance, and production scheduling.",
   "EtherNet/IP":"Ethernet Industrial Protocol \u2014 industrial network standard using standard Ethernet with the Common Industrial Protocol.",
-  "FAT":"Factory Acceptance Test; verification that equipment meets specifications before delivery.",
   "FEED":"Front-End Engineering and Design \u2014 the project phase defining scope and cost before detailed design.",
+  "FX":"Special effects or Mitsubishi PLC series for industrial control applications.",
   "HART":"Highway Addressable Remote Transducer \u2014 digital communication protocol overlaid on 4-20mA field instrument loops.",
   "historian":"Software (e.g. OSIsoft PI, Aveva) that collects, stores, and retrieves time-series process data.",
   "HMI":"Human-Machine Interface \u2014 the screen or software operators use to interact with a control system.",
+  "IACS":"Industrial automation and control systems; integrated networked control environments.",
   "ICS":"Industrial Control System \u2014 umbrella term for SCADA, DCS, PLCs, and related control technologies.",
   "IEC":"International Electrotechnical Commission \u2014 global standards body for electrical and electronic technologies.",
   "IEC 62443":"International standard series for securing industrial automation and control systems.",
   "IED":"Intelligent Electronic Device \u2014 a microprocessor-based relay or controller used in power systems.",
+  "IEEE":"Professional organization establishing standards for electrical and electronics engineering.",
   "ISA":"International Society of Automation \u2014 professional body publishing industrial automation standards.",
   "ISA-95":"Standard for integrating enterprise ERP systems with manufacturing and control systems.",
   "IT":"Information Technology \u2014 computer systems and networks used to process and store business data.",
@@ -546,29 +554,30 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
   "ML":"Machine Learning \u2014 data-driven algorithms that improve with experience, used for soft sensors and fault detection.",
   "Modbus":"Serial communication protocol (1979) widely used for PLC communication over RS-485 and TCP/IP.",
   "MPC":"Model Predictive Control \u2014 advanced strategy optimising multiple variables simultaneously against process constraints.",
-  "NIS2":"Network and Information Security Directive 2; EU cybersecurity regulation for critical infrastructure.",
   "NIST":"National Institute of Standards and Technology \u2014 US agency publishing widely-adopted cybersecurity frameworks.",
-  "NTP":"Network Time Protocol; synchronizes computer clocks across networks.",
+  "ONT":"Optical network terminal; customer device terminating fiber-optic connections.",
   "OPC":"OLE for Process Control \u2014 standards for data exchange between Windows software and industrial hardware.",
   "OPC-UA":"OPC Unified Architecture \u2014 a platform-independent industrial data-exchange standard.",
-  "OS":"Operating System; software managing hardware and running applications.",
+  "OS":"Operating system; software managing computer hardware and resources.",
   "OT":"Operational Technology \u2014 hardware and software controlling physical devices and industrial processes.",
   "PID":"Proportional-Integral-Derivative controller \u2014 the dominant feedback control algorithm across the process industries.",
   "PLC":"Programmable Logic Controller \u2014 a ruggedised industrial computer that automates electromechanical processes.",
+  "PP":"Production planning; process scheduling and resource allocation module.",
   "Profibus":"Process Field Bus \u2014 fieldbus standard for serial communication in control systems.",
   "Profinet":"Process Field Network \u2014 industrial Ethernet standard for real-time automation communication.",
-  "RCE":"Remote Code Execution; vulnerability allowing unauthorized command execution on systems.",
-  "RFQ":"Request for Quotation; formal request for pricing on goods or services.",
+  "RCE":"Remote code execution; vulnerability allowing unauthorized command execution.",
+  "RFC":"Remote function call; SAP protocol for inter-system communication.",
+  "RS":"Recordset or Siemens SIMATIC S7 communication protocol.",
   "RTU":"Remote Terminal Unit \u2014 connects physical field equipment to a SCADA system.",
-  "SANS":"SysAdmin, Audit, Network, Security; cybersecurity training and certification organization.",
-  "SAP":"Systems, Applications, and Products; enterprise resource planning software platform.",
-  "SAT":"Site Acceptance Test; verification that equipment operates correctly at installation location.",
-  "SBOM":"Software Bill of Materials; documented list of software components and dependencies.",
+  "SANS":"Information security training and certification organization.",
+  "SAP":"Enterprise resource planning software system for business operations management.",
+  "SC":"Safety controller or system component in industrial control architecture.",
   "SCADA":"Supervisory Control and Data Acquisition \u2014 software for centrally monitoring and controlling industrial processes.",
-  "SOHO":"Small Office/Home Office; networking equipment for small business or residential use.",
-  "SQL":"Structured Query Language; standard language for database queries and management.",
+  "SQL":"Structured query language for database querying and manipulation.",
   "TSN":"Time-Sensitive Networking \u2014 IEEE 802.1 Ethernet extensions for deterministic low-latency communication.",
-  "VPN":"Virtual Private Network; encrypted connection providing secure remote network access.",
+  "UA":"Unified architecture; industrial IoT communication standard for interoperability.",
+  "USS":"Unified serial service; Siemens communication protocol for drives.",
+  "VPN":"Virtual private network; encrypted connection over public networks.",
   "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments."
 };
 (function(){
