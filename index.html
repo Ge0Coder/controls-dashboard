@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Controls Engineering Daily &#8212; 2026-12-25 14:33 UTC</title>
+  <title>Controls Engineering Daily &#8212; 2026-12-26 13:59 UTC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@700&display=swap" rel="stylesheet">
   <style>:root{
@@ -285,7 +285,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
 
 <div class="heat-strip amber">
   <span class="heat-label">&#9888; AMBER</span>
-  <span>Multiple critical ICS advisories on edge/network gear plus active exploitation of Mitel, Movable Type, and Quantum CatDV warrant elevated vigilance.</span>
+  <span>Heavy slate of CISA ICS advisories on edge/network gear plus actively exploited Mitel, Movable Type, and Quantum CatDV flaws.</span>
 </div>
 
 <header>
@@ -296,7 +296,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   </div>
   <div class="hero-right">
     <button class="theme-btn" id="themeBtn">&#9728; Light</button>
-    <span class="ts">Built 2026-12-25 14:33 UTC<br>Anthropic Claude</span>
+    <span class="ts">Built 2026-12-26 13:59 UTC<br>Anthropic Claude</span>
   </div>
 </header>
 
@@ -336,9 +336,9 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="briefing-head">
       <span>&#9728;</span>
       <span class="briefing-label">Morning Briefing</span>
-      <span class="briefing-date">2026-12-25 14:33 UTC</span>
+      <span class="briefing-date">2026-12-26 13:59 UTC</span>
     </div>
-    <div class="briefing-body"><p>Happy Christmas — the big story today is the concentration of critical-severity flaws in OT-adjacent network edge devices (LPD-MAX LPD-503 at 9.8, Netis at 10.0, Tycon PoE switches, Lantronix EDS5000 serial servers) that routinely sit between PLCs and the wider network. None are being exploited yet in the wild, but combined with active exploitation of Mitel MiCollab on the IT/OT boundary, your post-holiday priority should be an inventory sweep of serial-to-Ethernet gateways, PoE switches in RTU cabinets, and any Mitel UC gear bridging to control rooms. If you operate equipment in Belgium, also flag any device hardcoded to 1.1.1.1 for DNS before the 9 January cutoff.</p></div>
+    <div class="briefing-body"><p>The most important thing this weekend: audit any Mitel MiCollab, Barracuda ESG, or Quantum CatDV systems that touch your OT environment, as all three were added to CISA KEV in the past ten days with unauthenticated RCE paths. In parallel, note the batch of ICS advisories on edge gear — Tycon TPDIN power controllers, Lantronix EDS5000 serial gateways, and several SOHO-class routers that routinely end up in remote sites and skid packages. If you deploy cellular or Wi-Fi routers from Tozed, Tenda, or Netis in temporary or vendor-managed cabinets, assume they are on the target list and segment accordingly. Practical action before Monday: pull your asset list, grep for these vendors, and queue firmware updates for the first maintenance window of 2027.</p></div>
   </div>
 </div>
 
@@ -367,7 +367,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Knowledge Bite -->
   <section class="s-green">
     <div class="sh"><span class="sh-icon">&#128161;</span><h2>Today&#39;s Knowledge Bite</h2></div>
-    <div class="sb"><div class="fact-box"><p>The Modbus protocol, still the lingua franca of industrial automation, was designed by Modicon in 1979 for serial communication at speeds as low as 1200 baud — yet it remains the most commonly spoken OT protocol on TCP/IP in 2026. Its longevity owes less to technical elegance than to the fact that its register-based data model maps cleanly onto almost any PLC memory layout, making translation trivial. That same simplicity is also why it has no authentication: there was no CPU budget for it on an 8-bit microcontroller in 1979.</p></div></div>
+    <div class="sb"><div class="fact-box"><p>The Lantronix EDS-series device servers in this week&#x27;s advisory trace their lineage back to the original Lantronix MSS100 from the mid-1990s, one of the first commercial serial-to-Ethernet gateways and the device that quietly enabled a generation of serial PLCs and analyzers to appear on TCP/IP networks. Many of those original units are still in service in refineries and water plants three decades later, which is why a 2026 CVE on their modern successor still matters — the install base has institutional memory, and so do the attackers.</p></div></div>
   </section>
 
   <!-- Engineering Curiosity -->
@@ -376,7 +376,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
     <div class="sb">
       <div class="curiosity-box">
         <div class="curiosity-icon">&#9883;</div>
-        <div class="curiosity-body ai-text"><p>The PID controller predates electronics by decades — Elmer Sperry&#x27;s ship autopilots used mechanical proportional-integral-derivative control in the 1910s, with the derivative term implemented via a damped flywheel that physically differentiated the heading error. Nicholas Minorsky&#x27;s 1922 mathematical analysis of the USS New Mexico&#x27;s autopilot gave us the formal three-term tuning we still use today, meaning every time you tune a loop you&#x27;re applying century-old naval engineering. Even more surprising: Minorsky derived the control law by watching how helmsmen themselves steered — human operators had already been doing PID intuitively for centuries.</p></div>
+        <div class="curiosity-body ai-text"><p>The PID controller&#x27;s integral term has a surprising origin: it was first implemented mechanically in the 1920s by Nicolas Minorsky, not for industry, but to steer the USS New Mexico. Minorsky observed how an experienced helmsman applied counter-rudder based not only on current heading error but on how long the error had persisted and how fast it was changing — and formalised that intuition into the three-term control law we now take for granted. The first widespread industrial PID controllers from Taylor Instrument and Foxboro in the 1930s were pneumatic, using bellows, nozzles, and flappers to compute derivatives and integrals in analog air pressure. Every time you tune a loop, you&#x27;re standing on a century of helmsmanship.</p></div>
       </div>
     </div>
   </section>
@@ -384,7 +384,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Tech Spotlight -->
   <section class="s-blue">
     <div class="sh"><span class="sh-icon">&#128300;</span><h2>Tech Spotlight</h2></div>
-    <div class="sb ai-text"><p class="ai-p">OPC UA over Time-Sensitive Networking (TSN) continues to mature as the leading candidate for a unified, deterministic plant-floor protocol. The idea is simple: use OPC UA PubSub for semantic interoperability (clients know what a tag means, not just its address) while TSN provides the bounded latency and synchronization normally reserved for fieldbuses like PROFINET IRT or EtherCAT. <span id="rm426735" style="display:none">In practice this means motion control, safety, and SCADA traffic can share the same Ethernet backbone with guaranteed delivery windows measured in microseconds. The practical benefit for controls engineers is the collapse of the automation pyramid — no more separate fieldbus, control, and supervisory networks. A drive, PLC, HMI, and historian can all speak the same protocol on the same wire. Adoption challenges remain significant: TSN requires hardware-level support in every switch and endpoint, configuration tooling is still vendor-specific despite IEC/IEEE 60802 profile work, and most installed brownfield equipment will never gain TSN capability. Expect to see it first in greenfield automotive and semiconductor fabs, where the cost premium is justified by consolidation savings, before it trickles down to general manufacturing over the next five to seven years.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm426735',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">Time-Sensitive Networking (TSN) over standard Ethernet continues its slow march into the plant. TSN is a set of IEEE 802.1 standards that adds deterministic, bounded-latency scheduling to ordinary Ethernet switches, so motion control, safety traffic, and best-effort IT traffic can share the same cable without interference. <span id="rm760772" style="display:none">Combined with OPC UA PubSub, it promises a single converged network from the sensor to the MES, replacing today&#x27;s patchwork of EtherCAT, PROFINET IRT, Ethernet/IP CIP Motion, and Sercos III. In practice, adoption in 2026 is still gated by three things: switch availability (only a handful of vendors ship fully 802.1Qbv-capable industrial switches at reasonable prices), engineering tooling (configuring gate control lists by hand is miserable, and the TSN configuration models in IEC/IEEE 60802 are still stabilising), and device support — most field devices advertise TSN-readiness but only a subset actually implement the time synchronization (802.1AS) and scheduled traffic required for hard real-time. For a controls engineer today, the pragmatic play is to spec TSN-capable infrastructure on greenfield projects so you are not stranded, but keep your motion and safety on proven fieldbuses until your vendor can demonstrate end-to-end determinism with a signed commissioning report.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm760772',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
       <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Standards Watch -->
   <section class="s-amber">
     <div class="sh"><span class="sh-icon">&#128203;</span><h2>Standards Watch</h2></div>
-    <div class="sb ai-text"><p class="ai-p">IEC 62443-4-2, the component-level security requirements standard, is worth revisiting in light of this week&#x27;s advisories. Nearly every CISA ICS advisory published this week — Tycon, Lantronix, LPD-MAX, Tenda — describes vulnerabilities that would fail basic 62443-4-2 conformance: hard-coded credentials, unauthenticated configuration endpoints, missing input validation on management interfaces. <span id="rm358726" style="display:none">When procuring new network infrastructure for OT, requesting 62443-4-2 Security Level 2 certification (or at least a supplier conformance statement) is now a realistic ask for mainstream industrial vendors, though niche IIoT and telecom gear often still can&#x27;t meet it. On the NIST side, the Cybersecurity Framework 2.0 Profile for Manufacturing continues to be refined by NIST&#x27;s National Cybersecurity Center of Excellence. For engineers trying to translate 62443&#x27;s zone-and-conduit model into something auditors and executives understand, the CSF 2.0 Govern function provides useful language around responsibility assignment between IT and OT teams — a perennial gap. If you haven&#x27;t mapped your plant&#x27;s controls against CSF 2.0 since the Govern function was added, year-end is a natural time to do so.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm358726',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">IEC 62443-3-2, the risk assessment and zone/conduit design standard, remains the piece most controls engineers get asked to apply during FEED and detailed design. A quiet but important trend through 2026 has been asset owners pushing integrators to deliver a 3-2 zone and conduit diagram as a required deliverable alongside the P&amp;ID and network topology, not as an afterthought. <span id="rm828874" style="display:none">If your projects don&#x27;t yet produce one, now is the time — regulators in water, energy, and pharma are increasingly asking to see them during audits. On the NIST side, the Cybersecurity Framework 2.0 Govern function is reshaping how plants document ownership of OT risk. Where CSF 1.1 let engineering quietly own ICS security by default, 2.0 forces an explicit governance mapping, which is actually helpful when you need budget — it makes the CFO sign off on the risk acceptance when the hard-coded credentials in your legacy HMI can&#x27;t be patched. Pair this with ISA/IEC 62443-2-1&#x27;s requirements for a cybersecurity management system and you have a defensible paper trail. Expect more procurement RFPs in 2027 to require 62443-4-1 secure-development certification from device vendors, so start asking your PLC and drive suppliers for their certificates now.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm828874',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.isa.org" target="_blank" rel="noopener">ISA &#8599;</a>
       <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC &#8599;</a>
@@ -405,7 +405,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <!-- Incident of the Week -->
   <section class="s-red">
     <div class="sh"><span class="dot dr pulse"></span><h2>Incident of the Week</h2></div>
-    <div class="sb ai-text"><p class="ai-p">A fitting case for the week is the 2015 Ukraine power grid attack — the first publicly confirmed cyberattack to cause a blackout. Attackers (attributed to Sandworm) spent roughly six months inside three regional distribution utilities after initial spear-phishing delivered BlackEnergy3. <span id="rm323197" style="display:none">On 23 December 2015, they used stolen VPN credentials to pivot from corporate IT into the SCADA environment, then opened breakers at roughly 30 substations via the operators&#x27; own HMIs — while simultaneously flooding call centers with TDoS to prevent customers from reporting outages and wiping serial-to-Ethernet converters to prevent remote re-closure. Around 225,000 customers lost power. Three lessons remain directly relevant eleven years later. First, VPN credentials into OT environments must have MFA and session recording — the attackers used entirely legitimate access paths. Second, serial-to-Ethernet gateways (the very class of device featured in this week&#x27;s Lantronix and Tycon advisories) are frequently the last-line recovery mechanism; if an attacker bricks them, manual restoration of substations takes hours or days. Keep known-good firmware images and spare units offline. Third, operators regained control by physically dispatching crews to close breakers locally — a reminder that manual operation procedures and local control capability are not quaint relics but essential contingencies that need regular drilling.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm323197',this);return false">Read more &rarr;</a></p></div>
+    <div class="sb ai-text"><p class="ai-p">A fitting pick given this week&#x27;s news is the 2024 Mitel MiCollab zero-day chain (CVE-2024-41713 plus a path traversal), which was weaponised through 2025 and remains instructive because MiCollab frequently bridges corporate telephony into plant alarm and paging systems. Attackers used unauthenticated path traversal to read arbitrary files, harvested admin credentials, and in several documented cases pivoted into adjacent VLANs that hosted historian and HMI servers because the UC platform had been dual-homed for convenience. <span id="rm955639" style="display:none">The December 2026 KEV additions show the same product family is still a soft target. The mechanism was depressingly ordinary: a UC server placed in a management VLAN that also carried DNS, AD, and jump-host traffic to the control network, with east-west firewall rules written years earlier and never reviewed. Once the attacker had a shell on the MiCollab box, Kerberos and SMB were a short hop away. Three lessons for controls engineers: first, inventory every IT system that has any network path to OT, including phones, paging, CCTV, and access control — these are the real IT/OT boundary, not the Purdue diagram on the wall. Second, if a UC or similar system needs to reach OT for alarm dial-out, enforce it through a one-way data diode or a tightly scoped conduit with only the required UDP/TCP ports, not a flat VLAN. Third, patch UC platforms on the same cadence as your engineering workstations; they are not &#x27;just phones.&#x27;</span><a class="rm-toggle" href="#" onclick="rmToggle('rm955639',this);return false">Read more &rarr;</a></p></div>
     <div class="sec-foot">
       <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
     </div>
@@ -415,7 +415,7 @@ abbr[title]{text-decoration:underline dotted var(--muted);cursor:help;text-under
   <div class="span2">
     <section class="s-green">
       <div class="sh"><span class="dot dg"></span><h2>ICS / OT News Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">CISA published a cluster of ICS advisories this week heavily weighted toward network edge equipment commonly found in OT environments. The LPD-MAX LPD-503 (CVSS 9.8) exposes a dangerous function allowing unauthenticated attackers to view and modify Modbus and network configuration — a direct risk to any serial-to-Ethernet gateway deployed between PLCs and SCADA. <span id="rm208528" style="display:none">Tycon Systems&#x27; TPDIN-SC48-20 PoE switch board (used in remote telemetry cabinets) is vulnerable to unauthorized relay operation, credential disclosure, DoS, and code execution. Lantronix EDS5000 device servers, widely used as serial tunneling appliances in substations and plants, have a root-level file overwrite flaw patched in 2.3.0.1R1. On the IT side with OT implications, SecurityWeek reports Polish energy firms were hacked — details are sparse but it continues the pattern of European energy sector targeting. CISA added two Quantum CatDV zero-days to KEV with an urgent patch directive, and three Movable Type flaws are under active exploitation. ScyllaDB&#x27;s cloud environment was breached via a zero-day, exposing source code and CI/CD — a reminder that supply-chain breaches at data infrastructure vendors can quietly reach into OT historian and analytics stacks. For networking engineers, SANS ISC&#x27;s note that Cloudflare&#x27;s 1.1.1.1 resolver will stop answering queries from Belgian IPs starting 9 January 2027 is a useful reminder to audit any IoT or OT gateway that hardcodes 1.1.1.1 for DNS — a surprisingly common default in cellular routers and remote I/O devices. If you operate equipment in Belgium or with Belgian SIMs, now is the time to push updated DNS configuration before field techs are dispatched to fix silent connectivity failures. Finally, Wireshark&#x27;s new distribution statistics and process metadata capture features are worth noting for anyone doing protocol analysis on plant networks — the process metadata capability in particular makes it easier to tie packet flows back to specific engineering workstation applications when troubleshooting unexpected traffic.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm208528',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">CISA published a cluster of ICS advisories on Christmas week affecting equipment commonly found at the edge of OT networks. The highest-severity items include the Netis MW5360 router (CVSS 10) and Tenda HG15 (CVSS 9.8), both susceptible to full administrative takeover, along with the LPD-MAX LPD-503 (CVSS 9.8), which exposes Modbus and network configuration to unauthenticated attackers. <span id="rm145467" style="display:none">The Tycon TPDIN-SC48-20 advisory is particularly relevant for integrators who use these DIN-rail PoE power controllers in cabinets, as exploitation can toggle relays and port power without authorization, swap credentials, and achieve code execution. Lantronix EDS5000 serial-to-Ethernet device servers, widely used as gateways for legacy serial PLCs and instruments, have a file-overwrite flaw reachable without authentication. On the IT-but-still-matters front, Polish energy firms were reportedly hacked according to SecurityWeek&#x27;s weekly roundup, and an unpatched Windows SMB flaw is circulating — a reminder for engineering workstations and historians still running SMB on flat networks. ScyllaDB Cloud suffered a breach into its CI/CD and production environments through a zero-day, a pattern increasingly relevant as OT vendors adopt cloud-hosted analytics and digital twin back-ends. SANS ISC flagged a notable operational curiosity: from 9 January 2027 Cloudflare&#x27;s 1.1.1.1 resolver will stop answering Belgian IP addresses due to a court order. Any OT device, remote I/O gateway, or cellular router hard-coded to 1.1.1.1 that happens to egress from Belgium will suddenly lose DNS. Controls engineers running field equipment anywhere in the EU should audit hard-coded resolvers in router firmware, VPN concentrators, and IIoT gateways, and move to internal or redundant DNS. Finally, Palo Alto&#x27;s reported $500M acquisition of Terra Security continues the consolidation of AI-driven red-teaming into platforms that will inevitably reach OT networks in 2027.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm145467',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.controleng.com" target="_blank" rel="noopener">Control Engineering &#8599;</a>
         <a href="https://www.automationworld.com" target="_blank" rel="noopener">Automation World &#8599;</a>
@@ -479,7 +479,7 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
   <div class="span2">
     <section class="s-amber">
       <div class="sh"><span class="dot da"></span><h2>CISA Vulnerability Digest</h2></div>
-      <div class="sb ai-text"><p class="ai-p">KEV additions this period are dominated by Mitel MiCollab (eight CVEs added 18 December covering OS command injection, SQL injection, hard-coded credentials, and insecure defaults in the Audio/Web/Video Conferencing component). While MiCollab is a UC product, many industrial sites run it for control-room telephony and operator paging — if yours bridges into DCS alarm annunciation or on-call systems, prioritize patching and segment it from Level 2/3 networks. <span id="rm282249" style="display:none">Quantum CatDV (CVE-2026-156441 and -156442) is under an urgent CISA directive — unauthenticated admin account creation plus SQL injection. Movable Type (CVE-2026-125615, -144980) has unauthenticated OS command injection being exploited in the wild; worth scanning for if marketing or public-facing sites share infrastructure with corporate IT. Barracuda ESG (CVE-2026-151754) command injection and Drupal core JSON:API authorization bypass round out the externally-facing risks. For OT specifically, none of this period&#x27;s KEV entries target PLCs or SCADA directly, but the Mitel and Barracuda flaws commonly sit on the IT/OT boundary and should be remediated in line with the usual CISA BOD timelines.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm282249',this);return false">Read more &rarr;</a></p></div>
+      <div class="sb ai-text"><p class="ai-p">The KEV catalog saw a flurry of additions on 18 December, dominated by seven Mitel MiCollab and MiVoice CVEs spanning OS command injection, hard-coded credentials, SQL injection, and insecure-default initialization in the Audio/Web/Video Conferencing component. While these are UC platforms, many plants use MiCollab or MiVB for site paging, alarm dial-out, and operator phones that cross the IT/OT boundary — if yours does, treat these as urgent and confirm the vendor&#x27;s December patch train is applied. <span id="rm124698" style="display:none">Barracuda ESG was also added with an unauthenticated command injection (CVE-2026-151754), and Drupal Core with a JSON:API authorization bypass (CVE-2026-154269) that matters if you run public-facing plant or corporate sites. On 22–23 December CISA added a ServiceNow AI Platform unsafe-reflection RCE (CVE-2026-138442), an Apple iOS/iPadOS SQLi in MobileBackup, two Quantum CatDV flaws (one allows unauthenticated administrator account creation, the other authenticated SQLi), and two Movable Type bugs under active exploitation. The Quantum CatDV pair is the headline for anyone using Quantum storage in media or video-archive workflows at utilities and transportation operators. Federal BOD 22-01 deadlines are tight — three weeks for most of these — so mirror that urgency on any OT-adjacent deployments and prioritise the Mitel cluster and Barracuda ESG patches first.</span><a class="rm-toggle" href="#" onclick="rmToggle('rm124698',this);return false">Read more &rarr;</a></p></div>
       <div class="sec-foot">
         <a href="https://www.cisa.gov/topics/industrial-control-systems" target="_blank" rel="noopener">CISA ICS &#8599;</a>
       </div>
@@ -515,21 +515,23 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
 </main>
 
 <footer>
-  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-25 14:33 UTC
+  Controls Engineering Dashboard &nbsp;&bull;&nbsp; 2026-12-26 13:59 UTC
   &nbsp;&bull;&nbsp; Summaries by Anthropic Claude
 </footer>
 
 <script>var ACRONYM_DEFS={
+  "AD":"Active Directory; centralized network authentication and user management system.",
   "AI":"Artificial Intelligence \u2014 machine reasoning systems used for process optimisation and diagnostics.",
-  "API":"Software interface enabling applications to communicate and exchange data.",
-  "BOD":"Biochemical oxygen demand; measure of organic pollution in water.",
-  "CI":"Continuous integration; automated testing and merging of code changes.",
+  "API":"Application Programming Interface; standardized method for software components to communicate.",
+  "CCTV":"Closed-circuit television; surveillance camera system for monitoring and recording.",
+  "CI":"Continuous Integration; automated testing and merging of code changes.",
+  "CIP":"Clean-in-Place; automated system cleaning without disassembling equipment.",
   "CISA":"US Cybersecurity and Infrastructure Security Agency responsible for critical infrastructure security.",
-  "CPU":"Central processing unit; primary component executing computer instructions.",
-  "CSF":"Critical success factor; essential element required for objective achievement.",
   "CVE":"Common Vulnerabilities and Exposures \u2014 a standardised identifier for disclosed security vulnerabilities.",
   "CVSS":"Common Vulnerability Scoring System \u2014 a 0\u201310 score representing software vulnerability severity.",
   "DCS":"Distributed Control System \u2014 control architecture distributing processing across multiple plant-floor controllers.",
+  "DIN":"Deutsches Institut f\u00fcr Normung; German standards organization for industrial specifications.",
+  "EDS":"Electronic Data Sheet; device configuration and parameter specification file.",
   "ERP":"Enterprise Resource Planning \u2014 business software managing procurement, finance, and production scheduling.",
   "EtherNet/IP":"Ethernet Industrial Protocol \u2014 industrial network standard using standard Ethernet with the Common Industrial Protocol.",
   "FEED":"Front-End Engineering and Design \u2014 the project phase defining scope and cost before detailed design.",
@@ -540,32 +542,37 @@ EDS5000 Device Server Firmware &amp;lt;2.3.0.1R1 </p><a class="read-more" href="
   "IEC":"International Electrotechnical Commission \u2014 global standards body for electrical and electronic technologies.",
   "IEC 62443":"International standard series for securing industrial automation and control systems.",
   "IED":"Intelligent Electronic Device \u2014 a microprocessor-based relay or controller used in power systems.",
-  "IEEE":"Institute of Electrical and Electronics Engineers; standards organization.",
-  "IRT":"Item response theory; psychometric model for assessment analysis.",
+  "IEEE":"Institute of Electrical and Electronics Engineers; standards body for technology specifications.",
+  "IRT":"Infrared Thermography; non-contact temperature measurement using thermal imaging.",
   "ISA":"International Society of Automation \u2014 professional body publishing industrial automation standards.",
   "ISA-95":"Standard for integrating enterprise ERP systems with manufacturing and control systems.",
   "IT":"Information Technology \u2014 computer systems and networks used to process and store business data.",
   "KEV":"Known Exploited Vulnerabilities \u2014 CISA's catalog of CVEs confirmed actively exploited in the wild.",
   "MES":"Manufacturing Execution System \u2014 software tracking and managing plant-floor production in real time.",
-  "MFA":"Multi-factor authentication; security requiring multiple verification methods.",
   "ML":"Machine Learning \u2014 data-driven algorithms that improve with experience, used for soft sensors and fault detection.",
   "Modbus":"Serial communication protocol (1979) widely used for PLC communication over RS-485 and TCP/IP.",
   "MPC":"Model Predictive Control \u2014 advanced strategy optimising multiple variables simultaneously against process constraints.",
   "NIST":"National Institute of Standards and Technology \u2014 US agency publishing widely-adopted cybersecurity frameworks.",
   "OPC":"OLE for Process Control \u2014 standards for data exchange between Windows software and industrial hardware.",
   "OPC-UA":"OPC Unified Architecture \u2014 a platform-independent industrial data-exchange standard.",
-  "OS":"Operating system; software managing hardware and application resources.",
+  "OS":"Operating System; core software managing computer hardware and resources.",
   "OT":"Operational Technology \u2014 hardware and software controlling physical devices and industrial processes.",
   "PID":"Proportional-Integral-Derivative controller \u2014 the dominant feedback control algorithm across the process industries.",
   "PLC":"Programmable Logic Controller \u2014 a ruggedised industrial computer that automates electromechanical processes.",
   "Profibus":"Process Field Bus \u2014 fieldbus standard for serial communication in control systems.",
   "Profinet":"Process Field Network \u2014 industrial Ethernet standard for real-time automation communication.",
+  "RCE":"Remote Code Execution; security vulnerability allowing unauthorized command execution.",
   "RTU":"Remote Terminal Unit \u2014 connects physical field equipment to a SCADA system.",
-  "SANS":"Supervisory control and data acquisition; industrial monitoring and control system.",
+  "SANS":"Storage Area Network Switch; high-speed network connecting storage devices.",
   "SCADA":"Supervisory Control and Data Acquisition \u2014 software for centrally monitoring and controlling industrial processes.",
-  "SQL":"Structured query language; programming language for database management.",
+  "SMB":"Small/Medium Business; organization size category, or Server Message Block protocol.",
+  "SOHO":"Small Office/Home Office; compact workspace or network for small operations.",
+  "SQL":"Structured Query Language; database query and management language.",
   "TSN":"Time-Sensitive Networking \u2014 IEEE 802.1 Ethernet extensions for deterministic low-latency communication.",
-  "VPN":"Virtual private network; encrypted connection for secure remote access.",
+  "UC":"Unified Communications; integrated voice, video, and messaging platform.",
+  "USS":"Uninterruptible power Supply System; backup power during electrical failures.",
+  "VLAN":"Virtual Local Area Network; logically isolated network segment on shared infrastructure.",
+  "VPN":"Virtual Private Network; encrypted remote connection to private network resources.",
   "WirelessHART":"Wireless mesh extension of the HART protocol for self-organising networks of field instruments."
 };
 (function(){
